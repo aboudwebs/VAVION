@@ -147,15 +147,32 @@
   background: linear-gradient(90deg, rgba(11,11,11,1) 0%, rgba(11,11,11,.92) 43%, rgba(11,11,11,.08) 75%, rgba(11,11,11,.3));
 }
 
-.hero__visual {
+.hero__visual,
+.hero__scene {
   position: absolute;
   z-index: -2;
   inset: 0 35% 0 0;
   width: 65%;
   height: 100%;
+}
+.hero__visual {
   object-fit: cover;
   object-position: center;
   filter: saturate(.9) contrast(1.05);
+  transition: opacity .9s ease;
+}
+/* the still image stays underneath as a fallback and fades out once the 3D scene is drawing */
+.hero__visual.is-hidden { opacity: 0; }
+.hero__scene { --hero-exposure: 1.5; /* brightness of the 3D scene; the dark gradient above the hero dims it on wide screens */
+  opacity: 0; transition: opacity 1.1s ease; pointer-events: none; }
+.hero__scene.is-ready { opacity: 1; }
+.hero__scene canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 681px) {
+  /* the glass ring can swing wider than the box: fade the right edge instead of cutting it */
+  .hero__scene { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+  /* The still image has a black background that the strong dark gradient blends away.
+     The transparent 3D scene needs no blending, so let more of it show through. */
+  .hero--3d::after { background: linear-gradient(90deg, rgba(11,11,11,.62) 0%, rgba(11,11,11,.55) 43%, rgba(11,11,11,.1) 75%, rgba(11,11,11,.3)); }
 }
 
 .hero__glow {
@@ -230,8 +247,37 @@ em { color: var(--orange); font-style: normal; }
   background: radial-gradient(circle at 50% 50%, rgba(240,120,50,.18), transparent 50%), #111;
 }
 .about__art::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.2) .6px, transparent .6px); background-size: 18px 18px; mask-image: linear-gradient(to bottom, black, transparent); }
-.orbit { position: absolute; width: 340px; height: 340px; border: 1px solid rgba(240,120,50,.5); border-radius: 50%; transform: rotateX(65deg) rotateZ(35deg); box-shadow: 0 0 40px rgba(240,120,50,.08); }
-.orbit--two { width: 220px; height: 430px; transform: rotateY(62deg) rotateZ(-25deg); border-color: rgba(255,255,255,.2); }
+/* Orbits: each ellipse turns around the V while its tilt slowly breathes. */
+.orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(240,120,50,.5);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(240,120,50,.08);
+  transform: perspective(900px) rotateX(58deg); /* resting pose, also used with reduced motion */
+  will-change: transform, rotate;
+  animation: orbit-turn-one 24s linear infinite, orbit-tilt-one 9s ease-in-out infinite alternate;
+}
+.orbit--two {
+  width: 400px;
+  height: 400px;
+  transform: perspective(900px) rotateY(66deg);
+  border-color: rgba(255,255,255,.2);
+  animation: orbit-turn-two 32s linear infinite, orbit-tilt-two 11s ease-in-out infinite alternate;
+}
+/* a small light travels along each orbit (delete the ".orbit i" rules to remove it) */
+.orbit i { position: absolute; inset: 0; border-radius: 50%; animation: orbit-travel 9s linear infinite; }
+.orbit i::before { content: ""; position: absolute; top: -4px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--orange-light); box-shadow: 0 0 10px 2px rgba(240,120,50,.75); }
+.orbit--two i { animation-duration: 12s; animation-direction: reverse; }
+.orbit--two i::before { background: #fff; box-shadow: 0 0 10px 2px rgba(255,255,255,.55); }
+@keyframes orbit-turn-one { to { rotate: 360deg; } }
+@keyframes orbit-turn-two { to { rotate: -360deg; } }
+@keyframes orbit-tilt-one { to { transform: perspective(900px) rotateX(74deg); } }
+@keyframes orbit-tilt-two { to { transform: perspective(900px) rotateY(78deg); } }
+@keyframes orbit-travel { to { transform: rotate(360deg); } }
 .art-core { z-index: 2; display: flex; flex-direction: column; align-items: center; }
 .art-core span { font-size: 160px; line-height: 1; font-weight: 500; color: transparent; -webkit-text-stroke: 1px var(--orange); text-shadow: 0 0 50px rgba(240,120,50,.5); }
 .art-core small { color: #777; font-size: 8px; letter-spacing: .25em; direction: ltr; }
@@ -363,6 +409,8 @@ em { color: var(--orange); font-style: normal; }
   .menu-button { display: block; }
   .header__actions .button { display: none; }
   .hero__visual { inset: 0 15% 0 0; width: 85%; opacity: .7; }
+  .hero__scene { inset: 0 15% 0 0; width: 85%; }
+  .hero__scene.is-ready { opacity: .7; }
   .about__grid, .case-study__grid, .contact__grid { grid-template-columns: 1fr; gap: 60px; }
   .about__art { height: 440px; }
   .services__grid { grid-template-columns: repeat(2, 1fr); }
@@ -383,6 +431,9 @@ em { color: var(--orange); font-style: normal; }
   .hero { min-height: 760px; padding-top: 95px; align-items: flex-start; }
   .hero::after { background: linear-gradient(180deg, rgba(11,11,11,.65), rgba(11,11,11,.98) 65%); }
   .hero__visual { inset: 0; width: 100%; height: 55%; opacity: .85; }
+  .hero__scene { inset: 0; width: 100%; height: 55%; }
+  .hero__scene { --hero-exposure: 1.7; }
+  .hero__scene.is-ready { opacity: .85; }
   .hero__content { padding-top: 235px; }
   .hero h1 { margin-top: 18px; font-size: 43px; }
   .hero__content > p { margin-top: 18px; font-size: 13px; line-height: 1.9; }
@@ -425,4 +476,5 @@ em { color: var(--orange); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .orbit, .orbit i { animation: none !important; }
 }

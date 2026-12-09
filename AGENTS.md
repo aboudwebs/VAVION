@@ -16,6 +16,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
 - `src/App.tsx` - Primary application component and the usual starting point for UI work
 - `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
+- `src/hero/` - Animated 3D hero background, written in plain WebGL2 (no extra dependency). `HeroScene.tsx` is the React wrapper that `src/App.tsx` loads lazily; `renderer.ts` draws it, `geometry.ts` builds the ribbon and glass ring (tune the look in `SCULPTURE`), `shaders.ts` holds the GLSL, `capability.ts` decides per device whether to show it. The still image `public/assets/hero-sculpture.png` stays as the fallback. The brightness is set by `--hero-exposure` in `src/index.css`
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
 - `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`

@@ -1,4 +1,8 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { getHeroTier, type HeroTier } from "./hero/capability";
+
+// The 3D hero lives in its own chunk, so it never delays the first paint.
+const HeroScene = lazy(() => import("./hero/HeroScene"));
 
 type IconName =
   | "arrow"
@@ -59,6 +63,28 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("الكل");
   const [sent, setSent] = useState(false);
+  const [heroTier, setHeroTier] = useState<HeroTier>("off");
+  const [sceneReady, setSceneReady] = useState(false);
+
+  // Start the animated hero only once the page is idle, and only on devices that
+  // can afford it. Everyone else keeps the still image.
+  useEffect(() => {
+    const tier = getHeroTier();
+    if (tier === "off") return;
+    const start = () => setHeroTier(tier);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(start, 600);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
+  const handleSceneFail = useCallback(() => {
+    setSceneReady(false);
+    setHeroTier("off");
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
   const submit = (event: FormEvent) => {
@@ -89,9 +115,14 @@ export default function App() {
       </header>
 
       <main>
-        <section id="home" className="hero">
+        <section id="home" className={`hero${sceneReady ? " hero--3d" : ""}`}>
           <div className="hero__glow" />
-          <img className="hero__visual" src="/assets/hero-sculpture.png" alt="" />
+          <img className={`hero__visual${sceneReady ? " is-hidden" : ""}`} src="/assets/hero-sculpture.png" alt="" />
+          {heroTier !== "off" && (
+            <Suspense fallback={null}>
+              <HeroScene tier={heroTier} ready={sceneReady} onReady={handleSceneReady} onFail={handleSceneFail} />
+            </Suspense>
+          )}
           <div className="container hero__content">
             <div className="eyebrow"><span /> نطوّر ما هو أبعد من المتوقع</div>
             <h1>نحوّل الأفكار إلى تجارب رقمية <em>تصنع الفرق.</em></h1>
@@ -120,8 +151,8 @@ export default function App() {
                 <a className="text-link" href="#services">اكتشف خبراتنا <span>↗</span></a>
               </div>
               <div className="about__art" aria-hidden="true">
-                <div className="orbit orbit--one" />
-                <div className="orbit orbit--two" />
+                <div className="orbit orbit--one"><i /></div>
+                <div className="orbit orbit--two"><i /></div>
                 <div className="art-core"><span>V</span><small>VISION / CODE / IMPACT</small></div>
                 <div className="floating-label">DIGITAL<br />CRAFT</div>
               </div>
