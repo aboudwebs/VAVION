@@ -324,6 +324,23 @@ em { color: var(--orange); font-style: normal; }
 .mini-project__meta h3 { font-size: 26px; font-weight: 400; }
 .mini-project__meta i { font-size: 15px; font-style: normal; margin-right: 10px; }
 
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.portfolio-card { display: block; min-width: 0; overflow: hidden; border: 1px solid var(--line); background: #101010; color: white; text-decoration: none; transition: transform .3s, border-color .3s, background .3s; }
+.portfolio-card:hover { transform: translateY(-5px); border-color: rgba(240,120,50,.55); background: #15120f; }
+.portfolio-card__image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: radial-gradient(circle at center, rgba(240,120,50,.16), #171717 70%); }
+.portfolio-card__image img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .65s; }
+.portfolio-card:hover .portfolio-card__image img { transform: scale(1.04); }
+.portfolio-card__image > span { position: absolute; top: 16px; right: 16px; padding: 7px 10px; background: rgba(8,8,8,.78); color: #ddd; font-size: 9px; backdrop-filter: blur(8px); }
+.portfolio-card__image > i { position: absolute; left: 16px; bottom: 16px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.25); background: rgba(8,8,8,.7); color: var(--orange-light); font-size: 18px; font-style: normal; opacity: 0; transform: translateY(5px); transition: .25s; }
+.portfolio-card:hover .portfolio-card__image > i { opacity: 1; transform: translateY(0); }
+.portfolio-card__info { padding: 20px 22px 23px; }
+.portfolio-card__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.portfolio-card__top span { padding: 5px 9px; border: 1px solid rgba(240,120,50,.28); color: var(--orange-light); font-size: 9px; }
+.portfolio-card__top small { color: #666; font-size: 9px; direction: ltr; }
+.portfolio-card__info h3 { margin-top: 15px; font-size: 23px; font-weight: 500; direction: ltr; text-align: right; }
+.portfolio-card__info p { margin-top: 8px; color: #929292; font-size: 11px; line-height: 1.8; }
+
+
 .case-study { background: var(--orange); color: #101010; }
 .case-study .section-kicker { color: #111; }
 .case-study .section-kicker span { border-color: rgba(0,0,0,.3); }
@@ -435,7 +452,7 @@ em { color: var(--orange); font-style: normal; }
   .featured-project__image { height: 320px; }
   .featured-project__info { padding: 35px 24px; }
   .featured-project__info h3 { font-size: 54px; }
-  .project-pair { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; gap: 14px; }\n  .portfolio-card__info { padding: 17px 18px 20px; }\n  .portfolio-card__info h3 { font-size: 20px; }\n  .project-pair { grid-template-columns: 1fr; }
   .mini-project { min-height: 430px; }
   .mini-project__screen, .store-ui { height: 340px; }
   .phone { transform: translateY(45px) scale(.82) rotate(-5deg); }
