@@ -101,21 +101,25 @@
   top: 0;
   right: 0;
   z-index: 2;
+  display: block;
   width: 260px;
   height: 82px;
   padding: 0;
-  justify-content: flex-start;
   overflow: hidden;
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 .brand--compact img {
+  position: absolute;
+  top: 50%;
+  right: 0;
   width: 170%;
   height: 170%;
   max-width: none;
-  flex: 0 0 auto;
   object-fit: contain;
+  object-position: right center;
+  transform: translateY(-50%);
   opacity: .72;
   filter: none;
 }
