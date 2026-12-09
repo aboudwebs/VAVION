@@ -247,7 +247,7 @@ export default function App() {
         <div className="container">
           <div className="footer__top">
             <div><Brand /><p>نبني تجارب رقمية ترفع سقف الممكن.</p></div>
-            <div className="footer__links"><div><b>روابط سريعة</b><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a></div><div><b>تواصل</b><a href="mailto:hello@vavion.com">hello@vavion.com</a><a href="tel:+966500000000">+966 50 000 0000</a><span>الرياض، السعودية</span></div></div>
+            <div className="footer__links"><div><b>روابط سريعة</b><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a></div><div><b>تواصل معنا</b><a href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a><a href="tel:+966538806338" dir="ltr">+966538806338</a></div><div><b>فروعنا</b><span>الرياض، السعودية</span><span>المدينة المنورة، السعودية</span><span>هولندا</span><span>سوريا</span></div></div>
           </div>
           <div className="footer__bottom"><span>© 2025 VAVION DEVELOPMENT. جميع الحقوق محفوظة.</span><span>قسم البرمجة والتطوير الرقمي التابع لشركة VAVION</span><a href="#home">العودة للأعلى ↑</a></div>
         </div>
