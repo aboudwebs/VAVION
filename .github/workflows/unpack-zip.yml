@@ -1,0 +1,30 @@
+name: Unpack uploaded zip
+
+on:
+  push:
+    paths:
+      - "VAVION-changes.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip into the project and delete the zip
+        run: |
+          test -f VAVION-changes.zip
+          unzip -o -q VAVION-changes.zip
+          git rm -q VAVION-changes.zip
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Animated 3D hero and rotating orbits"
+          git push
