@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 type IconName =
   | "arrow"
@@ -57,7 +57,31 @@ function Brand({ compact = false }: { compact?: boolean }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [sent, setSent] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const difference = currentY - lastScrollY.current;
+
+      if (menuOpen || currentY < 40) {
+        setHeaderHidden(false);
+      } else if (difference > 5) {
+        setHeaderHidden(true);
+      } else if (difference < -5) {
+        setHeaderHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
   const submit = (event: FormEvent) => {
@@ -67,7 +91,7 @@ export default function App() {
 
   return (
     <div className="site-shell" dir="rtl">
-      <header className="header">
+      <header className={`header ${headerHidden && !menuOpen ? "header--hidden" : ""}`}>
         <div className="container header__inner">
           <Brand compact />
           <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="التنقل الرئيسي">
