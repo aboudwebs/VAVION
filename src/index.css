@@ -96,7 +96,7 @@
   object-fit: contain;
   filter: drop-shadow(0 0 14px rgba(240, 120, 50, .12));
 }
-.brand--compact { width: 145px; height: 58px; }
+.brand--compact { width: 190px; height: 68px; }
 
 .nav { gap: 30px; font-size: 13px; }
 .nav a { color: #cacaca; text-decoration: none; transition: color .2s; }
@@ -369,7 +369,7 @@ em { color: var(--orange); font-style: normal; }
 @media (max-width: 680px) {
   .container { width: min(100% - 32px, 1180px); }
   .header { height: 70px; }
-  .brand--compact { width: 105px; height: 45px; }
+  .brand--compact { width: 140px; height: 54px; }
   .nav { top: 70px; }
   .header__actions { gap: 10px; }
   .hero { min-height: 760px; padding-top: 95px; align-items: flex-start; }
