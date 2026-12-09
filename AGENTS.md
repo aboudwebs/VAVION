@@ -26,4 +26,4 @@ React 19 + Vite + TypeScript + Tailwind CSS v4 website.
 - Before removing an asset or style, verify that it is not referenced by the application.
 - Keep dependencies and the lockfile in sync when changing packages.
 - Run `pnpm build` after code or configuration changes.
-- Do not reintroduce Figma Make scaffolding or removed 3D hero implementation.
+- Do not reintroduce the removed 3D hero implementation.
