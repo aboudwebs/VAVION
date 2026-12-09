@@ -173,6 +173,9 @@ export default function App() {
   "قسم البرمجة والتطوير الرقمي التابع لشركة VAVION": "The software and digital development division of VAVION",
   "العودة للأعلى ↑": "Back to top ↑",
   "اطلب خدمة": "Request service",
+    "هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+    "مشروع /": "PROJECT /",
+    "معاينة موقع": "Preview website",
   "فتح القائمة": "Open menu",
   "إغلاق القائمة": "Close menu"
 };
