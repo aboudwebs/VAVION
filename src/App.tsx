@@ -59,6 +59,149 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [sent, setSent] = useState(false);
+
+  const [isEnglish, setIsEnglish] = useState(false);
+  const languageMap: Record<string, string> = {
+  "التنقل الرئيسي": "Main navigation",
+  "من نحن": "About Us",
+  "خدماتنا": "Services",
+  "أعمالنا": "Our Work",
+  "منهجيتنا": "Our Process",
+  "تواصل معنا": "Contact",
+  "ابدأ مشروعك": "Start a Project",
+  "نطوّر ما هو أبعد من المتوقع": "We build beyond expectations",
+  "نحوّل الأفكار إلى تجارب رقمية": "We turn ideas into digital experiences",
+  "تصنع الفرق.": "that make a difference.",
+  "نبني منتجات رقمية جريئة تجمع بين الاستراتيجية، التصميم، والتقنية لتمنح علامتك مساحة أكبر للنمو.": "We build bold digital products that combine strategy, design, and technology to help your brand grow.",
+  "اكتشف أعمالنا": "Explore Our Work",
+  "اكتشف المزيد": "Scroll to explore",
+  "مشروعاً رقمياً": "Digital projects",
+  "قطاعاً مختلفاً": "Industries served",
+  "رضا العملاء": "Client satisfaction",
+  "نصنع التقنية التي تدفع": "We create technology that moves",
+  "الأعمال للأمام.": "business forward.",
+  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+  "نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.": "We start with the goal and choose the technology that serves it. The best solutions feel simple to users, no matter how advanced they are behind the scenes.",
+  "اكتشف خبراتنا": "Discover Our Expertise",
+  "ما نقدّمه": "What We Do",
+  "حلول رقمية متكاملة.": "Complete digital solutions.",
+  "من الفكرة إلى الإطلاق.": "From concept to launch.",
+  "فريق متعدد الخبرات يعمل كوحدة واحدة لتحويل التحديات المعقدة إلى تجارب واضحة وفعّالة.": "A multidisciplinary team turning complex challenges into clear, effective experiences.",
+  "تطوير المواقع": "Web Development",
+  "مواقع سريعة، مرنة، ومصممة لتحويل الزوار إلى عملاء حقيقيين.": "Fast, flexible websites designed to turn visitors into real customers.",
+  "تطبيقات الهواتف": "Mobile Applications",
+  "تطبيقات iOS وAndroid بتجربة استخدام سلسة وأداء موثوق.": "iOS and Android apps with seamless experiences and reliable performance.",
+  "المتاجر الإلكترونية": "E-commerce Stores",
+  "تجارب تسوق متكاملة تدعم النمو وتبني ولاء العملاء.": "Complete shopping experiences that drive growth and customer loyalty.",
+  "الأنظمة المخصصة": "Custom Systems",
+  "حلول برمجية تُبنى حول احتياجات عملك وتتكامل مع أدواتك.": "Software solutions built around your business needs and integrated with your tools.",
+  "تصميم UI/UX": "UI/UX Design",
+  "واجهات مدروسة تجمع بين وضوح الاستخدام والتميز البصري.": "Thoughtful interfaces combining usability and visual distinction.",
+  "الذكاء الاصطناعي": "Artificial Intelligence",
+  "أتمتة ذكية ترفع الكفاءة وتحوّل البيانات إلى قرارات أسرع.": "Smart automation that boosts efficiency and turns data into faster decisions.",
+  "أعمال مختارة": "Selected Work",
+  "مشاريع حقيقية": "Real projects",
+  "من أعمالنا.": "from our portfolio.",
+  "مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.": "A selection of websites and platforms we've designed and developed, each with its own identity and experience.",
+  "سيارات": "Automotive",
+  "منصة عصرية وفاخرة لعالم السيارات": "A modern, premium automotive platform",
+  "واجهة عصرية لعروض السيارات": "A modern showcase for vehicles",
+  "أثاث": "Furniture",
+  "معرض أثاث بتجربة رقمية راقية": "A refined digital furniture showroom",
+  "منصة متخصصة بعالم السيارات": "A platform dedicated to the automotive world",
+  "موقع إلكتروني": "Website",
+  "موقع إلكتروني بهوية عصرية": "A website with a modern identity",
+  "كهربائيات": "Electrical",
+  "حلول وخدمات كهربائية": "Electrical solutions and services",
+  "منزل وأثاث": "Home & Furniture",
+  "تجربة تسوق للأثاث والمنزل": "A shopping experience for home and furniture",
+  "لماذا VAVION": "Why VAVION",
+  "شريك تقني يفكّر": "A technology partner that thinks",
+  "بعقلية عملك.": "like your business.",
+  "لا نسلّم مشروعاً فقط، بل نبني شراكة مستمرة هدفها تحقيق قيمة حقيقية وقابلة للتوسع.": "We don't just deliver projects. We build lasting partnerships focused on real, scalable value.",
+  "دقة في التفاصيل": "Attention to Detail",
+  "من أصغر حركة إلى أكبر قرار تقني، لا نترك شيئاً للصدفة.": "From the smallest interaction to the biggest technical decision, nothing is left to chance.",
+  "وضوح كامل": "Complete Transparency",
+  "تواصل مستمر، مراحل واضحة، وقرارات مبنية على بيانات.": "Ongoing communication, clear milestones, and data-driven decisions.",
+  "جودة بلا مساومة": "Uncompromising Quality",
+  "معايير عالية في التصميم، الكود، الأداء، والأمان.": "High standards in design, code, performance, and security.",
+  "ابتكار له هدف": "Purposeful Innovation",
+  "نستخدم الجديد حين يصنع فرقاً، لا لمجرد أنه جديد.": "We use new technology when it makes a difference, not just because it's new.",
+  "كيف نعمل": "How We Work",
+  "مسار واضح.": "A clear process.",
+  "نتائج استثنائية.": "Exceptional results.",
+  "منهجية مرنة تُبقيك قريباً من كل قرار، وتضمن أن يصل المنتج إلى السوق بأفضل صورة.": "A flexible process that keeps you involved in every decision and gets your product to market in its best form.",
+  "الاستكشاف": "Discovery",
+  "نفهم أهدافك، جمهورك، والسوق الذي تنافس فيه.": "We understand your goals, audience, and competitive market.",
+  "التخطيط": "Planning",
+  "نحوّل الرؤية إلى خريطة واضحة ومراحل قابلة للقياس.": "We turn the vision into a clear roadmap with measurable milestones.",
+  "التصميم": "Design",
+  "نصنع تجربة بصرية متكاملة ونختبر كل تفاصيلها.": "We craft a complete visual experience and test every detail.",
+  "التطوير": "Development",
+  "نبني المنتج بتقنيات حديثة ومعايير أداء عالية.": "We build with modern technologies and high performance standards.",
+  "الإطلاق": "Launch",
+  "نختبر، نطلق، ونواصل التحسين بالبيانات الفعلية.": "We test, launch, and keep improving with real-world data.",
+  "تقنيات نثق بها لبناء منتجات قوية وقابلة للتوسع": "Technologies we trust to build powerful, scalable products",
+  "لنبدأ": "Let's Begin",
+  "مشروعك القادم": "Your next project",
+  "يبدأ": "starts",
+  "بفكرة.": "with an idea.",
+  "شاركنا ما تفكر فيه، وسنعود إليك خلال يوم عمل واحد لنبحث معاً كيف نحوّله إلى منتج استثنائي.": "Tell us what you have in mind. We'll get back to you within one business day to explore how to turn it into an exceptional product.",
+  "تواصل مباشرة عبر WhatsApp": "Contact us directly on WhatsApp",
+  "الاسم الكامل": "Full Name",
+  "اكتب اسمك": "Enter your name",
+  "البريد الإلكتروني": "Email Address",
+  "رقم الهاتف": "Phone Number",
+  "نوع المشروع": "Project Type",
+  "اختر نوع المشروع": "Select a project type",
+  "تطبيق هاتف": "Mobile App",
+  "متجر إلكتروني": "Online Store",
+  "نظام مخصص": "Custom System",
+  "خدمة أخرى": "Other Service",
+  "حدثنا عن فكرتك": "Tell us about your idea",
+  "ما الذي ترغب في بنائه؟": "What would you like to build?",
+  "تم استلام رسالتك": "Your request has been received",
+  "إرسال الطلب": "Send Request",
+  "نبني تجارب رقمية ترفع سقف الممكن.": "We build digital experiences that push boundaries.",
+  "روابط سريعة": "Quick Links",
+  "فروعنا": "Our Locations",
+  "الرياض، السعودية": "Riyadh, Saudi Arabia",
+  "المدينة المنورة، السعودية": "Al Madinah, Saudi Arabia",
+  "هولندا": "Netherlands",
+  "سوريا": "Syria",
+  "جميع الحقوق محفوظة.": "All rights reserved.",
+  "قسم البرمجة والتطوير الرقمي التابع لشركة VAVION": "The software and digital development division of VAVION",
+  "العودة للأعلى ↑": "Back to top ↑",
+  "اطلب خدمة": "Request service",
+  "فتح القائمة": "Open menu",
+  "إغلاق القائمة": "Close menu"
+};
+  useEffect(() => {
+    const root = document.querySelector(".site-shell");
+    if (!root) return;
+    const direction = isEnglish ? "ltr" : "rtl";
+    root.setAttribute("dir", direction);
+    document.documentElement.lang = isEnglish ? "en" : "ar";
+    document.documentElement.dir = direction;
+    const reverseMap = Object.fromEntries(Object.entries(languageMap).map(([ar, en]) => [en, ar])) as Record<string, string>;
+    const dictionary = isEnglish ? languageMap : reverseMap;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node: Node | null;
+    while ((node = walker.nextNode())) {
+      const original = node.nodeValue ?? "";
+      const trimmed = original.trim();
+      if (!trimmed) continue;
+      const translated = dictionary[trimmed];
+      if (translated) node.nodeValue = original.replace(trimmed, translated);
+    }
+    root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
+      ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
+        const value = element.getAttribute(attribute);
+        if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
+      });
+    });
+  }, [isEnglish]);
+
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -102,7 +245,7 @@ export default function App() {
             <a href="#contact" onClick={closeMenu}>تواصل معنا</a>
           </nav>
           <div className="header__actions">
-            <button className="language" type="button" aria-label="Switch to English">EN</button>
+            <button className="language" type="button" onClick={() => setIsEnglish((current) => !current)} aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "AR" : "EN"}</button>
             <a className="button button--small" href="#contact">ابدأ مشروعك <Icon name="arrow" size={17} /></a>
             <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="فتح القائمة" aria-expanded={menuOpen}>
               <Icon name={menuOpen ? "close" : "menu"} />
