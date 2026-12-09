@@ -57,7 +57,6 @@ function Brand({ compact = false }: { compact?: boolean }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState("الكل");
   const [sent, setSent] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -152,52 +151,32 @@ export default function App() {
         <section id="work" className="section work">
           <div className="container">
             <div className="section-heading section-heading--align">
-              <div><div className="section-kicker"><span>03</span> أعمال مختارة</div><h2>منتجات رقمية<br /><em>صُنعت لتنجح.</em></h2></div>
-              <div className="filters" aria-label="تصفية المشاريع">
-                {["الكل", "منصات", "تطبيقات", "تجارة إلكترونية"].map((item) => (
-                  <button type="button" className={filter === item ? "active" : ""} onClick={() => setFilter(item)} key={item}>{item}</button>
-                ))}
-              </div>
+              <div><div className="section-kicker"><span>03</span> أعمال مختارة</div><h2>مشاريع حقيقية<br /><em>من أعمالنا.</em></h2></div>
+              <p>مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.</p>
             </div>
-            <article className="featured-project">
-              <div className="featured-project__image">
-                <img src="/assets/device-mockups.png" alt="نماذج لأجهزة تعرض منصة ARAQ المالية" />
-                <span>مشروع مميز / 2025</span>
-              </div>
-              <div className="featured-project__info">
-                <div className="project-tags"><span>FINTECH</span><span>PRODUCT DESIGN</span><span>DEVELOPMENT</span></div>
-                <h3>ARAQ</h3>
-                <h4>منصة مالية تعيد تعريف تجربة الاستثمار.</h4>
-                <p>صممنا وطوّرنا منظومة رقمية متكاملة، تختصر البيانات المعقدة في قرارات واضحة وتجربة سلسة عبر جميع الأجهزة.</p>
-                <div className="project-result"><strong>+42%</strong><span>نمو في تفاعل المستخدمين خلال أول 3 أشهر</span></div>
-                <a className="button button--outline" href="#case-study">استكشف دراسة الحالة <Icon name="arrow" /></a>
-              </div>
-            </article>
-            <div className="project-pair">
-              <article className="mini-project mini-project--orange">
-                <div className="mini-project__screen">
-                  <div className="phone"><div className="phone__top" /><span className="phone__logo">نواة</span><b>صحتك، أقرب إليك.</b><div className="phone__cards"><i /><i /><i /></div></div>
-                </div>
-                <div className="mini-project__meta"><span>تطبيقات الهواتف / صحة</span><h3>نواة <i>↗</i></h3></div>
-              </article>
-              <article className="mini-project mini-project--sand">
-                <div className="store-ui"><div className="store-ui__nav">MIRA <span>SHOP &nbsp; JOURNAL &nbsp; ABOUT</span></div><div className="store-ui__product"><i /><div><small>NEW COLLECTION</small><b>Designed for<br />quiet moments.</b><button>EXPLORE</button></div></div></div>
-                <div className="mini-project__meta"><span>تجارة إلكترونية / أزياء</span><h3>MIRA <i>↗</i></h3></div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="case-study" className="section case-study">
-          <div className="container case-study__grid">
-            <div>
-              <div className="section-kicker"><span>04</span> من الفكرة إلى الأثر</div>
-              <h2>كل مشروع قصة<br /><em>نجاح قابلة للقياس.</em></h2>
-            </div>
-            <div className="case-study__steps">
-              <div><span>التحدّي</span><p>تجربة متشعبة وبيانات كثيرة جعلت اتخاذ القرار بطيئاً وصعباً.</p></div>
-              <div><span>الحلّ</span><p>نظام موحّد، واجهة واضحة، ومسارات ذكية مصممة حول احتياج المستخدم.</p></div>
-              <div><span>النتيجة</span><p>زمن إنجاز أقل، تفاعل أعلى، ومنتج جاهز للنمو في أسواق جديدة.</p></div>
+            <div className="portfolio-grid">
+              {[
+                { name: "Veltrion Motors", category: "سيارات", description: "منصة عصرية وفاخرة لعالم السيارات", url: "https://veltrion-motors.onrender.com/", preview: "https://image.thum.io/get/width/1100/noanimate/wait/5/https://veltrion-motors.onrender.com/" },
+                { name: "R3 Car", category: "سيارات", description: "واجهة عصرية لعروض السيارات", url: "https://r3-car-a4n2.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://r3-car-a4n2.onrender.com/" },
+                { name: "LIVORA", category: "أثاث", description: "معرض أثاث بتجربة رقمية راقية", url: "https://livora-7u3a.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://livora-7u3a.onrender.com/" },
+                { name: "Titan Motors", category: "سيارات", description: "منصة متخصصة بعالم السيارات", url: "https://titan-motors.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://titan-motors.onrender.com" },
+                { name: "Zadona", category: "موقع إلكتروني", description: "موقع إلكتروني بهوية عصرية", url: "https://zadona-syr.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://zadona-syr.onrender.com" },
+                { name: "Alhaytham Electric", category: "كهربائيات", description: "حلول وخدمات كهربائية", url: "https://alhaytham-electric-03cl.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://alhaytham-electric-03cl.onrender.com" },
+                { name: "Pianno Home", category: "منزل وأثاث", description: "تجربة تسوق للأثاث والمنزل", url: "https://pianno-home.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://pianno-home.onrender.com" },
+              ].map((project, index) => (
+                <a className="portfolio-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
+                  <div className="portfolio-card__image">
+                    <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                    <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
+                    <i>↗</i>
+                  </div>
+                  <div className="portfolio-card__info">
+                    <div className="portfolio-card__top"><span>{project.category}</span><small>{String(index + 1).padStart(2, "0")} / 07</small></div>
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
