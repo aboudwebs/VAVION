@@ -1183,7 +1183,7 @@ em { color: var(--orange); font-style: normal; }
 }
 
 
-/* Full VAVION logo inside the About orbit sculpture */
+/* Inline vector VAVION logo — transparent, scalable and responsive */
 .about__art .art-core {
   width: min(76%, 430px);
   position: relative;
@@ -1192,17 +1192,31 @@ em { color: var(--orange); font-style: normal; }
   display: block;
   width: 100%;
   height: auto;
-  max-height: 260px;
-  object-fit: contain;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: 0 0 35px rgba(240,120,50,.12);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(240,120,50,.12));
+}
+.about__art .logo-orange { fill: #f07832; }
+.about__art .logo-black { fill: #080808; stroke: rgba(255,255,255,.82); stroke-width: 1.15; paint-order: stroke fill; }
+.about__art .logo-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 104px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.about__art .logo-subtitle {
+  fill: #080808;
+  stroke: rgba(255,255,255,.82);
+  stroke-width: .8;
+  paint-order: stroke fill;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 15px;
 }
 @media (max-width: 680px) {
   .about__art .art-core { width: min(78%, 340px); }
-  .about__art .art-core__logo { max-height: 210px; padding: 0; }
+  .about__art .logo-word { font-size: 104px; }
+  .about__art .logo-subtitle { font-size: 34px; letter-spacing: 15px; }
 }
 
 
