@@ -1162,3 +1162,22 @@ em { color: var(--orange); font-style: normal; }
     object-position: left center !important;
   }
 }
+
+
+/* Refine hero composition: move the sculpture left and blend the image edge */
+@media (min-width: 981px) {
+  #home.hero > img.hero__visual {
+    left: -3% !important;
+    right: auto !important;
+    width: 76% !important;
+    max-width: none !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 82% center !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
+  }
+  #home.hero::after {
+    background: linear-gradient(270deg, #0b0b0b 0%, rgba(11,11,11,.98) 32%, rgba(11,11,11,.72) 48%, rgba(11,11,11,.12) 76%, transparent 100%) !important;
+  }
+}
