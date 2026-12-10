@@ -440,7 +440,7 @@ export default function App() {
               <label>نوع المشروع<select name="project" defaultValue=""><option value="" disabled>اختر نوع المشروع</option><option>موقع إلكتروني</option><option>تطبيق هاتف</option><option>متجر إلكتروني</option><option>نظام مخصص</option><option>خدمة أخرى</option></select></label>
               <label>حدثنا عن فكرتك<textarea name="message" rows={3} placeholder="ما الذي ترغب في بنائه؟" required /></label>
               <button className={`button send-button ${sent ? "send-button--sent" : ""}`} type="submit" aria-live="polite">
-                <span className="send-button__label">{sent ? "تم استلام رسالتك" : "إرسال الطلب"}</span>
+                <span className="send-button__label">{sent ? (isEnglish ? "Your request has been received" : "تم استلام رسالتك") : (isEnglish ? "Send Request" : "إرسال الطلب")}</span>
                 <span className="send-plane" aria-hidden="true">
                   <svg ref={sendPlaneRef} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z" />
