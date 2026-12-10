@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCarouselButtons, PrevButton, NextButton } from "./components/ui/carousel-button";
 import { useCarouselIndicator, CarouselIndicator } from "./components/ui/carousel-indicator";
