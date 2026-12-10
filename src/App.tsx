@@ -267,8 +267,23 @@ export default function App() {
   const sendPlaneRef = useRef<SVGSVGElement | null>(null);
   const sendResetTimer = useRef<number | null>(null);
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const requestMessage = [
+      "طلب مشروع جديد — VAVION",
+      "",
+      `الاسم: ${formData.get("name") || "غير محدد"}`,
+      `البريد الإلكتروني: ${formData.get("email") || "غير محدد"}`,
+      `رقم الهاتف: ${formData.get("phone") || "غير محدد"}`,
+      `نوع المشروع: ${formData.get("project") || "غير محدد"}`,
+      "",
+      "تفاصيل الفكرة:",
+      String(formData.get("message") || "لا توجد تفاصيل"),
+    ].join("\\n");
+    const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
 
     setSent(true);
