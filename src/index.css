@@ -1317,3 +1317,26 @@ em { color: var(--orange); font-style: normal; }
     flex: 0 0 14px;
   }
 }
+
+
+/* Animated hero statistics: soften the digits while they count, then reveal them sharply. */
+.hero__metrics .hero__metric-value {
+  display: inline-block;
+  filter: blur(0);
+  opacity: 1;
+  transition: filter 280ms ease, opacity 280ms ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__metrics .hero__metric-value--counting {
+  filter: blur(3px);
+  opacity: .58;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__metrics .hero__metric-value {
+    transition: none;
+    filter: none;
+    opacity: 1;
+  }
+}
