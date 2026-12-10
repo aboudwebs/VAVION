@@ -409,7 +409,7 @@ export default function App() {
                 <h2>نصنع التقنية التي تدفع <em>الأعمال للأمام.</em></h2>
                 <p className="lead">VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.</p>
                 <p>نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.</p>
-                <a className="text-link" href="#services">اكتشف خبراتنا <span>↗</span></a>
+                <a className="text-link" href="#services">اكتشف خبراتنا <Icon name="arrow" size={18} /></a>
               </div>
               <div className="about__art" aria-hidden="true">
                 <div className="orbit orbit--one"><i /></div>
@@ -464,7 +464,7 @@ export default function App() {
                         <>
                           <div className="coverflow__image">
                             <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.opacity = "0"; }} />
-                            <i>↗</i>
+                            <i><Icon name="arrow" size={18} /></i>
                           </div>
                           <div className="coverflow__card-title">
                             <span>{project.category}</span>
@@ -572,7 +572,7 @@ export default function App() {
               <div className="section-kicker"><span>07</span> لنبدأ</div>
               <h2>مشروعك القادم<br />يبدأ <em>بفكرة.</em></h2>
               <p>شاركنا ما تفكر فيه، وسنعود إليك خلال يوم عمل واحد لنبحث معاً كيف نحوّله إلى منتج استثنائي.</p>
-              <a className="whatsapp" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> تواصل مباشرة عبر WhatsApp <span>↗</span></a>
+              <a className="whatsapp" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> تواصل مباشرة عبر WhatsApp <Icon name="arrow" size={18} /></a>
             </div>
             <form className="contact-form" onSubmit={submit}>
               <label>الاسم الكامل<input name="name" placeholder="اكتب اسمك" required /></label>
@@ -588,7 +588,7 @@ export default function App() {
                 {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label="نوع المشروع">
                   {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
                     <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={() => { setSelectedProject(project); setProjectMenuOpen(false); }}>
-                      <span>{project}</span><i aria-hidden="true">{selectedProject === project ? "✓" : "↗"}</i>
+                      <span>{project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
                     </button>
                   ))}
                 </div>}
@@ -640,7 +640,7 @@ export default function App() {
               <div className="footer__group">
                 <b>{isEnglish ? "Account" : "الحساب"}</b>
                 <a href="#contact">{isEnglish ? "Start a Project" : "ابدأ مشروعك"}</a>
-                <a href="#home">{isEnglish ? "Back to top ↑" : "العودة للأعلى ↑"}</a>
+                <a href="#home">{isEnglish ? "Back to top" : "العودة للأعلى"} <Icon name="arrow" size={15} /></a>
               </div>
             </nav>
           </div>
