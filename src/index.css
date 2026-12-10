@@ -1346,5 +1346,6 @@ em { color: var(--orange); font-style: normal; }
 }
 
 .hero__actions > .button:last-child {
-  animation: hero-cta-clockwise 3s linear 0s infinite;
+  /* Slightly faster to compensate for the different button perimeter. */
+  animation: hero-cta-clockwise 2.85s linear 0s infinite;
 }
