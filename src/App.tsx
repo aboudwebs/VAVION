@@ -221,8 +221,8 @@ export default function App() {
     "تجربة استخدام عصرية": "Modern user experience",
   "Contact": "التواصل",
   "Branches": "الفروع",
-  "جدة، المملكة العربية السعودية": "Jeddah, Saudi Arabia",
-  "المدينة المنورة، المملكة العربية السعودية": "Al Madinah, Saudi Arabia",
+  "المملكة العربية السعودية، جدة": "Jeddah, Saudi Arabia",
+  "المملكة العربية السعودية، المدينة المنورة": "Al Madinah, Saudi Arabia",
   "هولندا، أمستردام": "Amsterdam, Netherlands",
   "سوريا، دمشق": "Damascus, Syria",
   "Pages": "الصفحات",
@@ -632,8 +632,8 @@ export default function App() {
               </div>
               <div className="footer__group footer__branches">
                 <b>{isEnglish ? "Branches" : "الفروع"}</b>
-                <span>{isEnglish ? "Jeddah, Saudi Arabia" : "جدة، المملكة العربية السعودية"}</span>
-                <span>{isEnglish ? "Al Madinah, Saudi Arabia" : "المدينة المنورة، المملكة العربية السعودية"}</span>
+                <span>{isEnglish ? "Jeddah, Saudi Arabia" : "المملكة العربية السعودية، جدة"}</span>
+                <span>{isEnglish ? "Al Madinah, Saudi Arabia" : "المملكة العربية السعودية، المدينة المنورة"}</span>
                 <span>{isEnglish ? "Amsterdam, Netherlands" : "هولندا، أمستردام"}</span>
                 <span>{isEnglish ? "Damascus, Syria" : "سوريا، دمشق"}</span>
               </div>
