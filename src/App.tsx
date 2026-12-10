@@ -69,6 +69,21 @@ const portfolioProjects = [
   { name: "Pianno Home", category: "منزل وأثاث", description: "تجربة تسوق للأثاث والمنزل", url: "https://pianno-home.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://pianno-home.onrender.com" },
 ];
 
+const portfolioEnglish: Record<string, string> = {
+  "سيارات": "Automotive",
+  "منصة عصرية وفاخرة لعالم السيارات": "A modern, premium automotive platform",
+  "واجهة عصرية لعروض السيارات": "A modern vehicle showcase",
+  "أثاث": "Furniture",
+  "معرض أثاث بتجربة رقمية راقية": "A refined digital furniture showroom",
+  "منصة متخصصة بعالم السيارات": "A platform dedicated to the automotive world",
+  "موقع إلكتروني": "Website",
+  "موقع إلكتروني بهوية عصرية": "A website with a modern identity",
+  "كهربائيات": "Electrical Services",
+  "حلول وخدمات كهربائية": "Electrical solutions and services",
+  "منزل وأثاث": "Home & Furniture",
+  "تجربة تسوق للأثاث والمنزل": "A home and furniture shopping experience",
+};
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -496,16 +511,16 @@ export default function App() {
               </div>
               <div className="coverflow__details" aria-live="polite">
                 <div className="coverflow__details-heading">
-                  <span>لمحة سريعة عن المشروع</span>
+                  <span>{isEnglish ? "Project overview" : "لمحة سريعة عن المشروع"}</span>
                   <h3>{portfolioProjects[activeProject].name}</h3>
                 </div>
-                <p>{portfolioProjects[activeProject].description}</p>
+                <p>{isEnglish ? (portfolioEnglish[portfolioProjects[activeProject].description] || portfolioProjects[activeProject].description) : portfolioProjects[activeProject].description}</p>
                 <div className="coverflow__tags">
-                  <span>{portfolioProjects[activeProject].category}</span>
-                  <span>تصميم متجاوب</span>
-                  <span>تجربة استخدام عصرية</span>
+                  <span>{isEnglish ? (portfolioEnglish[portfolioProjects[activeProject].category] || portfolioProjects[activeProject].category) : portfolioProjects[activeProject].category}</span>
+                  <span>{isEnglish ? "Responsive Design" : "تصميم متجاوب"}</span>
+                  <span>{isEnglish ? "Modern User Experience" : "تجربة استخدام عصرية"}</span>
                 </div>
-                <a href={portfolioProjects[activeProject].url} target="_blank" rel="noreferrer">استكشف الموقع <Icon name="arrow" size={16} /></a>
+                <a href={portfolioProjects[activeProject].url} target="_blank" rel="noreferrer">{isEnglish ? "Explore Website" : "استكشف الموقع"} <Icon name="arrow" size={16} /></a>
               </div>
             </div>
           </div>
