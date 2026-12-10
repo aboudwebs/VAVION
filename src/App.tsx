@@ -1,4 +1,7 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { useCarouselButtons, PrevButton, NextButton } from "./components/ui/carousel-button";
+import { useCarouselIndicator, CarouselIndicator } from "./components/ui/carousel-indicator";
 
 type IconName =
   | "arrow"
@@ -69,11 +72,15 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [sent, setSent] = useState(false);
-  const [activeProject, setActiveProject] = useState(0);
-  const carouselPointer = useRef<number | null>(null);
-  const carouselDragged = useRef(false);
-
   const [isEnglish, setIsEnglish] = useState(false);
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "center",
+    loop: true,
+    direction: "rtl",
+    slidesToScroll: 1,
+  });
+  const { selectedIndex: activeProject, scrollSnaps, onDotButtonClick } = useCarouselIndicator(emblaApi);
+  const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = useCarouselButtons(emblaApi);
   const languageMap: Record<string, string> = {
   "التنقل الرئيسي": "Main navigation",
   "من نحن": "About Us",
@@ -401,33 +408,17 @@ export default function App() {
               className="coverflow"
               role="region"
               aria-label="معرض المشاريع"
-              onPointerDown={(event) => { carouselPointer.current = event.clientX; }}
-              onPointerUp={(event) => {
-                if (carouselPointer.current === null) return;
-                const delta = event.clientX - carouselPointer.current;
-                carouselDragged.current = Math.abs(delta) > 40;
-                if (carouselDragged.current) {
-                  setActiveProject((current) => (current + (delta > 0 ? -1 : 1) + portfolioProjects.length) % portfolioProjects.length);
-                }
-                carouselPointer.current = null;
-              }}
-              onPointerCancel={() => { carouselPointer.current = null; carouselDragged.current = false; }}
               onKeyDown={(event) => {
-                if (event.key === "ArrowRight") setActiveProject((current) => (current + 1) % portfolioProjects.length);
-                if (event.key === "ArrowLeft") setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length);
+                if (event.key === "ArrowRight") emblaApi?.scrollNext();
+                if (event.key === "ArrowLeft") emblaApi?.scrollPrev();
               }}
               tabIndex={0}
             >
               <div className="coverflow__shell">
-                <div className="coverflow__stage">
-                  <div
-                    className="coverflow__rotor"
-                    style={{ transform: `rotateY(${-activeProject * (360 / portfolioProjects.length)}deg)` }}
-                  >
+                <div className="coverflow__viewport" ref={emblaRef}>
+                  <div className="coverflow__container">
                     {portfolioProjects.map((project, index) => {
-                      const angle = 360 / portfolioProjects.length;
                       const isActive = index === activeProject;
-                      const cardStyle = { transform: `rotateY(${index * angle}deg) translateZ(var(--carousel-radius))` };
                       const content = (
                         <>
                           <div className="coverflow__image">
@@ -441,35 +432,38 @@ export default function App() {
                           </div>
                         </>
                       );
-                      return isActive ? (
-                        <a
-                          className="coverflow__card coverflow__card--active"
-                          style={cardStyle}
-                          href={project.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          key={project.name}
-                          aria-label={`فتح موقع ${project.name}`}
-                          onClick={(event) => { if (carouselDragged.current) { event.preventDefault(); carouselDragged.current = false; } }}
-                        >{content}</a>
-                      ) : (
-                        <button
-                          className="coverflow__card"
-                          style={cardStyle}
-                          type="button"
-                          onClick={() => { if (carouselDragged.current) { carouselDragged.current = false; return; } setActiveProject(index); }}
-                          key={project.name}
-                          aria-label={`عرض مشروع ${project.name}`}
-                        >{content}</button>
+                      return (
+                        <div className={`coverflow__slide ${isActive ? "coverflow__slide--active" : ""}`} key={project.name}>
+                          {isActive ? (
+                            <a className="coverflow__card coverflow__card--active" href={project.url} target="_blank" rel="noreferrer" aria-label={`فتح موقع ${project.name}`}>
+                              {content}
+                            </a>
+                          ) : (
+                            <button className="coverflow__card" type="button" onClick={() => emblaApi?.scrollTo(index)} aria-label={`عرض مشروع ${project.name}`}>
+                              {content}
+                            </button>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
                 </div>
               </div>
               <div className="coverflow__controls">
-                <button type="button" onClick={() => setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length)} aria-label="المشروع السابق">‹</button>
-                <span>{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(portfolioProjects.length).padStart(2, "0")}</span>
-                <button type="button" onClick={() => setActiveProject((current) => (current + 1) % portfolioProjects.length)} aria-label="المشروع التالي">›</button>
+                <PrevButton className="coverflow__arrow" disabled={prevBtnDisabled} onClick={onPrevButtonClick} aria-label="المشروع السابق" />
+                <div className="coverflow__indicators" aria-label="اختيار المشروع">
+                  {scrollSnaps.map((_, index) => (
+                    <CarouselIndicator
+                      key={index}
+                      className={`coverflow__dot ${index === activeProject ? "coverflow__dot--active" : ""}`}
+                      onClick={() => onDotButtonClick(index)}
+                      aria-label={`الانتقال إلى المشروع ${index + 1}`}
+                      aria-current={index === activeProject ? "true" : undefined}
+                    />
+                  ))}
+                </div>
+                <span className="coverflow__counter">{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(portfolioProjects.length).padStart(2, "0")}</span>
+                <NextButton className="coverflow__arrow" disabled={nextBtnDisabled} onClick={onNextButtonClick} aria-label="المشروع التالي" />
               </div>
               <div className="coverflow__details" aria-live="polite" key={portfolioProjects[activeProject].name}>
                 <div className="coverflow__details-heading">
