@@ -1328,3 +1328,13 @@ em { color: var(--orange); font-style: normal; }
   transition: none;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* Opposite rotation directions for the two hero call-to-action borders. */
+.hero__actions > .button:first-child {
+  animation-direction: reverse;
+}
+
+.hero__actions > .button:last-child {
+  animation-direction: normal;
+}
