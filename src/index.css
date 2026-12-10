@@ -1243,17 +1243,19 @@ em { color: var(--orange); font-style: normal; }
   .about__art .art-core { width: min(24%, 105px); }
 }
 
-/* Touch devices: remove the CTA's outer glow/shadow without changing the animated button face. */
+/* Touch devices: remove outer CTA shadows and tap highlight while preserving the animated border and button face. */
 @media (hover: none) and (pointer: coarse) {
-  .hero__actions > .button,
-  .hero__actions > .button:hover,
-  .hero__actions > .button:active {
+  .hero__actions .button,
+  .hero__actions .button:hover,
+  .hero__actions .button:active,
+  .hero__actions .button:focus {
     box-shadow: none !important;
     filter: none !important;
     text-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .hero__actions > .button::after {
+  .hero__actions .button::after {
     opacity: 0 !important;
     filter: none !important;
   }
