@@ -51,6 +51,42 @@ const workflow = [
   ["05", "الإطلاق", "نختبر، نطلق، ونواصل التحسين بالبيانات الفعلية."],
 ];
 
+function MetricCounter({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const [isCounting, setIsCounting] = useState(true);
+
+  useEffect(() => {
+    const finalValue = Math.max(0, value);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setCount(finalValue);
+      setIsCounting(false);
+      return;
+    }
+
+    let frame = 0;
+    let startTime = 0;
+    const duration = 1600;
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.round(finalValue * eased));
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(animate);
+      } else {
+        setCount(finalValue);
+        setIsCounting(false);
+      }
+    };
+
+    frame = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(frame);
+  }, [value]);
+
+  return <strong className={isCounting ? "hero__metric-value hero__metric-value--counting" : "hero__metric-value"} aria-label={`${prefix}${value}${suffix}`} aria-live="off">{prefix}{count}{suffix}</strong>;
+}
+
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <a href="#home" className={`brand ${compact ? "brand--compact" : ""}`} aria-label="VAVION DEVELOPMENT">
@@ -393,9 +429,9 @@ export default function App() {
               <a className="button" href="#contact">ابدأ مشروعك <Icon name="arrow" /></a>
             </div>
             <div className="hero__metrics">
-              <div><strong>+68</strong><span>مشروعاً رقمياً</span></div>
-              <div><strong>12</strong><span>قطاعاً مختلفاً</span></div>
-              <div><strong>96%</strong><span>رضا العملاء</span></div>
+              <div><MetricCounter value={68} prefix="+" /><span>مشروعاً رقمياً</span></div>
+              <div><MetricCounter value={12} /><span>قطاعاً مختلفاً</span></div>
+              <div><MetricCounter value={96} suffix="%" /><span>رضا العملاء</span></div>
             </div>
           </div>
           <div className="scroll-hint"><span>اكتشف المزيد</span><i /></div>
