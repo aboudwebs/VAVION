@@ -597,37 +597,37 @@ export default function App() {
                 <span className="footer__brand-mark" aria-hidden="true">V</span>
                 <span>VAVION</span>
               </a>
-              <p>© 2026 VAVION. All rights reserved.</p>
+              <p>{isEnglish ? "© 2026 VAVION. All rights reserved." : "© 2026 VAVION. جميع الحقوق محفوظة."}</p>
             </div>
             <nav className="footer__links" aria-label="Footer navigation">
               <div className="footer__group">
-                <b>Pages</b>
+                <b>{isEnglish ? "Pages" : "الصفحات"}</b>
                 <a href="#about">من نحن</a>
                 <a href="#services">خدماتنا</a>
                 <a href="#work">أعمالنا</a>
                 <a href="#process">منهجيتنا</a>
               </div>
               <div className="footer__group">
-                <b>Contact</b>
+                <b>{isEnglish ? "Contact" : "التواصل"}</b>
                 <a className="footer__contact-value" href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a>
                 <a className="footer__contact-value" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer" dir="ltr">+966 53 880 6338</a>
               </div>
               <div className="footer__group footer__branches">
-                <b>Branches</b>
-                <span>جدة، المملكة العربية السعودية</span>
-                <span>المدينة المنورة، المملكة العربية السعودية</span>
-                <span>هولندا، أمستردام</span>
-                <span>سوريا، دمشق</span>
+                <b>{isEnglish ? "Branches" : "الفروع"}</b>
+                <span>{isEnglish ? "Jeddah, Saudi Arabia" : "جدة، المملكة العربية السعودية"}</span>
+                <span>{isEnglish ? "Al Madinah, Saudi Arabia" : "المدينة المنورة، المملكة العربية السعودية"}</span>
+                <span>{isEnglish ? "Amsterdam, Netherlands" : "هولندا، أمستردام"}</span>
+                <span>{isEnglish ? "Damascus, Syria" : "سوريا، دمشق"}</span>
               </div>
               <div className="footer__group">
-                <b>Legal</b>
-                <a href="#contact">Privacy inquiries</a>
-                <a href="#contact">Terms inquiries</a>
+                <b>{isEnglish ? "Legal" : "قانوني"}</b>
+                <a href="#contact">{isEnglish ? "Privacy inquiries" : "استفسارات الخصوصية"}</a>
+                <a href="#contact">{isEnglish ? "Terms inquiries" : "استفسارات الشروط"}</a>
               </div>
               <div className="footer__group">
-                <b>Account</b>
-                <a href="#contact">ابدأ مشروعك</a>
-                <a href="#home">العودة للأعلى ↑</a>
+                <b>{isEnglish ? "Account" : "الحساب"}</b>
+                <a href="#contact">{isEnglish ? "Start a Project" : "ابدأ مشروعك"}</a>
+                <a href="#home">{isEnglish ? "Back to top ↑" : "العودة للأعلى ↑"}</a>
               </div>
             </nav>
           </div>
