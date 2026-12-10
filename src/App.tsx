@@ -234,6 +234,8 @@ export default function App() {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node: Node | null;
     while ((node = walker.nextNode())) {
+      // Footer text is rendered directly from isEnglish; never mutate it through the legacy text translator.
+      if (node.parentElement?.closest(".footer")) continue;
       const original = node.nodeValue ?? "";
       const trimmed = original.trim();
       if (!trimmed) continue;
@@ -241,6 +243,7 @@ export default function App() {
       if (translated) node.nodeValue = original.replace(trimmed, translated);
     }
     root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
+      if (element.closest(".footer")) return;
       ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
         const value = element.getAttribute(attribute);
         if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
