@@ -602,16 +602,16 @@ export default function App() {
                 <a href="#process">منهجيتنا</a>
               </div>
               <div className="footer__group">
-                <b>Socials</b>
+                <b>Contact</b>
                 <a className="footer__contact-value" href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a>
                 <a className="footer__contact-value" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer" dir="ltr">+966 53 880 6338</a>
               </div>
               <div className="footer__group footer__branches">
                 <b>Branches</b>
-                <span>الرياض، السعودية</span>
-                <span>المدينة المنورة، السعودية</span>
-                <span>هولندا</span>
-                <span>سوريا</span>
+                <span>جدة، المملكة العربية السعودية</span>
+                <span>المدينة المنورة، المملكة العربية السعودية</span>
+                <span>هولندا، أمستردام</span>
+                <span>سوريا، دمشق</span>
               </div>
               <div className="footer__group">
                 <b>Legal</b>
