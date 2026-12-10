@@ -567,12 +567,21 @@ em { color: var(--orange); font-style: normal; }
     border: 0;
   }
   .why__grid article {
+    position: relative;
     min-width: 0;
-    min-height: 215px;
-    padding: 20px 15px;
+    min-height: 245px;
+    padding: 22px 16px 52px;
+    margin: 0;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #131313;
+    transition: background .3s, transform .3s, border-color .3s;
+  }
+  .why__grid article:hover {
+    z-index: 2;
+    background: #191512;
+    transform: translateY(-4px);
+    border-color: rgba(240,120,50,.5);
   }
   .why__grid article:last-child { border-left: 1px solid var(--line); }
   .why__grid article > span { font-size: 9px; }
