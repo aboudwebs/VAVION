@@ -1204,3 +1204,17 @@ em { color: var(--orange); font-style: normal; }
   .about__art .art-core { width: min(78%, 340px); }
   .about__art .art-core__logo { max-height: 210px; padding: 10px 12px; }
 }
+
+
+/* Show direct contact details as readable footer text */
+.footer__contact-value {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  direction: ltr;
+  text-align: left;
+  font-size: clamp(10px, .82vw, 12px);
+  letter-spacing: .01em;
+}
