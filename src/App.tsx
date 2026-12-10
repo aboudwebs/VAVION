@@ -73,6 +73,8 @@ export default function App() {
   const [headerHidden, setHeaderHidden] = useState(false);
   const [sent, setSent] = useState(false);
   const [isEnglish, setIsEnglish] = useState(false);
+  const [selectedProject, setSelectedProject] = useState("");
+  const [projectMenuOpen, setProjectMenuOpen] = useState(false);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
     loop: true,
@@ -554,7 +556,19 @@ export default function App() {
                 <label>البريد الإلكتروني<input name="email" type="email" placeholder="name@company.com" required /></label>
                 <label>رقم الهاتف<input name="phone" type="tel" placeholder="+966 5X XXX XXXX" /></label>
               </div>
-              <label>نوع المشروع<select name="project" defaultValue=""><option value="" disabled>اختر نوع المشروع</option><option>موقع إلكتروني</option><option>تطبيق هاتف</option><option>متجر إلكتروني</option><option>نظام مخصص</option><option>خدمة أخرى</option></select></label>
+              <label className="project-field">نوع المشروع
+                <input type="hidden" name="project" value={selectedProject} required />
+                <button className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} onClick={() => setProjectMenuOpen((open) => !open)}>
+                  <span>{selectedProject || "اختر نوع المشروع"}</span><i className="project-select-chevron" aria-hidden="true" />
+                </button>
+                {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label="نوع المشروع">
+                  {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
+                    <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={() => { setSelectedProject(project); setProjectMenuOpen(false); }}>
+                      <span>{project}</span><i aria-hidden="true">{selectedProject === project ? "✓" : "↗"}</i>
+                    </button>
+                  ))}
+                </div>}
+              </label>
               <label>حدثنا عن فكرتك<textarea name="message" rows={3} placeholder="ما الذي ترغب في بنائه؟" required /></label>
               <button className={`button send-button ${sent ? "send-button--sent" : ""}`} type="submit" aria-live="polite">
                 <span className="send-button__label">{sent ? (isEnglish ? "Your request has been received" : "تم استلام رسالتك") : (isEnglish ? "Send Request" : "إرسال الطلب")}</span>
