@@ -124,7 +124,7 @@ export default function App() {
   "الذكاء الاصطناعي": "Artificial Intelligence",
   "أتمتة ذكية ترفع الكفاءة وتحوّل البيانات إلى قرارات أسرع.": "Smart automation that boosts efficiency and turns data into faster decisions.",
   "أعمال مختارة": "Selected Work",
-  "مشاريع حقيقية": "Real projects",
+  "مشاريع": "Projects",
   "من أعمالنا.": "from our portfolio.",
   "مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.": "A selection of websites and platforms we've designed and developed, each with its own identity and experience.",
   "سيارات": "Automotive",
@@ -419,7 +419,7 @@ export default function App() {
         <section id="work" className="section work">
           <div className="container">
             <div className="section-heading section-heading--align">
-              <div><div className="section-kicker"><span>03</span> أعمال مختارة</div><h2>مشاريع حقيقية<br /><em>من أعمالنا.</em></h2></div>
+              <div><div className="section-kicker"><span>03</span> أعمال مختارة</div><h2>مشاريع<br /><em>من أعمالنا.</em></h2></div>
               <p>مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.</p>
             </div>
             <div
