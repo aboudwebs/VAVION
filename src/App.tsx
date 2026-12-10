@@ -389,7 +389,7 @@ export default function App() {
               <div className="about__art" aria-hidden="true">
                 <div className="orbit orbit--one"><i /></div>
                 <div className="orbit orbit--two"><i /></div>
-                <div className="art-core"><span className="art-core__va" aria-label="VA"><b>V</b><b>A</b></span><small>VISION / CODE / IMPACT</small></div>
+                <div className="art-core"><span>V</span><small>VISION / CODE / IMPACT</small></div>
                 <div className="floating-label">DIGITAL<br />CRAFT</div>
               </div>
             </div>
