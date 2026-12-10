@@ -55,10 +55,22 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
+const portfolioProjects = [
+  { name: "Veltrion Motors", category: "سيارات", description: "منصة عصرية وفاخرة لعالم السيارات", url: "https://veltrion-motors.onrender.com/", preview: "https://image.thum.io/get/width/1100/noanimate/wait/5/https://veltrion-motors.onrender.com/" },
+  { name: "R3 Car", category: "سيارات", description: "واجهة عصرية لعروض السيارات", url: "https://r3-car-a4n2.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://r3-car-a4n2.onrender.com/" },
+  { name: "LIVORA", category: "أثاث", description: "معرض أثاث بتجربة رقمية راقية", url: "https://livora-7u3a.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://livora-7u3a.onrender.com/" },
+  { name: "Titan Motors", category: "سيارات", description: "منصة متخصصة بعالم السيارات", url: "https://titan-motors.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://titan-motors.onrender.com" },
+  { name: "Zadona", category: "موقع إلكتروني", description: "موقع إلكتروني بهوية عصرية", url: "https://zadona-syr.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://zadona-syr.onrender.com" },
+  { name: "Alhaytham Electric", category: "كهربائيات", description: "حلول وخدمات كهربائية", url: "https://alhaytham-electric-03cl.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://alhaytham-electric-03cl.onrender.com" },
+  { name: "Pianno Home", category: "منزل وأثاث", description: "تجربة تسوق للأثاث والمنزل", url: "https://pianno-home.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://pianno-home.onrender.com" },
+];
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [sent, setSent] = useState(false);
+  const [activeProject, setActiveProject] = useState(0);
+  const carouselPointer = useRef<number | null>(null);
 
   const [isEnglish, setIsEnglish] = useState(false);
   const languageMap: Record<string, string> = {
@@ -371,29 +383,92 @@ export default function App() {
               <div><div className="section-kicker"><span>03</span> أعمال مختارة</div><h2>مشاريع حقيقية<br /><em>من أعمالنا.</em></h2></div>
               <p>مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.</p>
             </div>
-            <div className="portfolio-grid">
-              {[
-                { name: "Veltrion Motors", category: "سيارات", description: "منصة عصرية وفاخرة لعالم السيارات", url: "https://veltrion-motors.onrender.com/", preview: "https://image.thum.io/get/width/1100/noanimate/wait/5/https://veltrion-motors.onrender.com/" },
-                { name: "R3 Car", category: "سيارات", description: "واجهة عصرية لعروض السيارات", url: "https://r3-car-a4n2.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://r3-car-a4n2.onrender.com/" },
-                { name: "LIVORA", category: "أثاث", description: "معرض أثاث بتجربة رقمية راقية", url: "https://livora-7u3a.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://livora-7u3a.onrender.com/" },
-                { name: "Titan Motors", category: "سيارات", description: "منصة متخصصة بعالم السيارات", url: "https://titan-motors.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://titan-motors.onrender.com" },
-                { name: "Zadona", category: "موقع إلكتروني", description: "موقع إلكتروني بهوية عصرية", url: "https://zadona-syr.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://zadona-syr.onrender.com" },
-                { name: "Alhaytham Electric", category: "كهربائيات", description: "حلول وخدمات كهربائية", url: "https://alhaytham-electric-03cl.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://alhaytham-electric-03cl.onrender.com" },
-                { name: "Pianno Home", category: "منزل وأثاث", description: "تجربة تسوق للأثاث والمنزل", url: "https://pianno-home.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://pianno-home.onrender.com" },
-              ].map((project, index) => (
-                <a className="portfolio-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
-                  <div className="portfolio-card__image">
-                    <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-                    <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
-                    <i>↗</i>
-                  </div>
-                  <div className="portfolio-card__info">
-                    <div className="portfolio-card__top"><span>{project.category}</span><small>{String(index + 1).padStart(2, "0")} / 07</small></div>
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                  </div>
-                </a>
-              ))}
+            <div
+              className="coverflow"
+              role="region"
+              aria-label="معرض المشاريع"
+              onPointerDown={(event) => { carouselPointer.current = event.clientX; }}
+              onPointerUp={(event) => {
+                if (carouselPointer.current === null) return;
+                const delta = event.clientX - carouselPointer.current;
+                if (Math.abs(delta) > 45) {
+                  setActiveProject((current) => (current + (delta > 0 ? -1 : 1) + portfolioProjects.length) % portfolioProjects.length);
+                }
+                carouselPointer.current = null;
+              }}
+              onPointerCancel={() => { carouselPointer.current = null; }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowRight") setActiveProject((current) => (current + 1) % portfolioProjects.length);
+                if (event.key === "ArrowLeft") setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length);
+              }}
+              tabIndex={0}
+            >
+              <div className="coverflow__stage">
+                {portfolioProjects.map((project, index) => {
+                  let offset = index - activeProject;
+                  if (offset > portfolioProjects.length / 2) offset -= portfolioProjects.length;
+                  if (offset < -portfolioProjects.length / 2) offset += portfolioProjects.length;
+                  if (Math.abs(offset) > 3) return null;
+                  const isActive = offset === 0;
+                  const cardStyle = {
+                    transform: `translateX(${offset * 66}%) translateZ(${-Math.abs(offset) * 105}px) rotateY(${offset * -34}deg) scale(${1 - Math.abs(offset) * 0.13})`,
+                    zIndex: 10 - Math.abs(offset),
+                    opacity: 1 - Math.abs(offset) * 0.17,
+                    filter: `brightness(${1 - Math.abs(offset) * 0.19})`,
+                  };
+                  const content = (
+                    <>
+                      <div className="coverflow__image">
+                        <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.opacity = "0"; }} />
+                        <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
+                        <i>↗</i>
+                      </div>
+                      <div className="coverflow__card-title">
+                        <span>{project.category}</span>
+                        <strong>{project.name}</strong>
+                      </div>
+                    </>
+                  );
+                  return isActive ? (
+                    <a
+                      className="coverflow__card coverflow__card--active"
+                      style={cardStyle}
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      key={project.name}
+                      aria-label={`فتح موقع ${project.name}`}
+                    >{content}</a>
+                  ) : (
+                    <button
+                      className="coverflow__card"
+                      style={cardStyle}
+                      type="button"
+                      onClick={() => setActiveProject(index)}
+                      key={project.name}
+                      aria-label={`عرض مشروع ${project.name}`}
+                    >{content}</button>
+                  );
+                })}
+              </div>
+              <div className="coverflow__controls">
+                <button type="button" onClick={() => setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length)} aria-label="المشروع السابق">‹</button>
+                <span>{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(portfolioProjects.length).padStart(2, "0")}</span>
+                <button type="button" onClick={() => setActiveProject((current) => (current + 1) % portfolioProjects.length)} aria-label="المشروع التالي">›</button>
+              </div>
+              <div className="coverflow__details" aria-live="polite" key={portfolioProjects[activeProject].name}>
+                <div className="coverflow__details-heading">
+                  <span>لمحة سريعة عن المشروع</span>
+                  <h3>{portfolioProjects[activeProject].name}</h3>
+                </div>
+                <p>{portfolioProjects[activeProject].description}</p>
+                <div className="coverflow__tags">
+                  <span>{portfolioProjects[activeProject].category}</span>
+                  <span>تصميم متجاوب</span>
+                  <span>تجربة استخدام عصرية</span>
+                </div>
+                <a href={portfolioProjects[activeProject].url} target="_blank" rel="noreferrer">استكشف الموقع <Icon name="arrow" size={16} /></a>
+              </div>
             </div>
           </div>
         </section>
