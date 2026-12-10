@@ -71,6 +71,7 @@ export default function App() {
   const [sent, setSent] = useState(false);
   const [activeProject, setActiveProject] = useState(0);
   const carouselPointer = useRef<number | null>(null);
+  const carouselDragged = useRef(false);
 
   const [isEnglish, setIsEnglish] = useState(false);
   const languageMap: Record<string, string> = {
@@ -188,6 +189,10 @@ export default function App() {
     "هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
     "مشروع /": "PROJECT /",
     "معاينة موقع": "Preview website",
+    "لمحة سريعة عن المشروع": "Project overview",
+    "استكشف الموقع": "Explore website",
+    "تصميم متجاوب": "Responsive design",
+    "تجربة استخدام عصرية": "Modern user experience",
   "فتح القائمة": "Open menu",
   "إغلاق القائمة": "Close menu"
 };
@@ -391,12 +396,13 @@ export default function App() {
               onPointerUp={(event) => {
                 if (carouselPointer.current === null) return;
                 const delta = event.clientX - carouselPointer.current;
-                if (Math.abs(delta) > 45) {
+                carouselDragged.current = Math.abs(delta) > 45;
+                if (carouselDragged.current) {
                   setActiveProject((current) => (current + (delta > 0 ? -1 : 1) + portfolioProjects.length) % portfolioProjects.length);
                 }
                 carouselPointer.current = null;
               }}
-              onPointerCancel={() => { carouselPointer.current = null; }}
+              onPointerCancel={() => { carouselPointer.current = null; carouselDragged.current = false; }}
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight") setActiveProject((current) => (current + 1) % portfolioProjects.length);
                 if (event.key === "ArrowLeft") setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length);
@@ -438,13 +444,14 @@ export default function App() {
                       rel="noreferrer"
                       key={project.name}
                       aria-label={`فتح موقع ${project.name}`}
+                      onClick={(event) => { if (carouselDragged.current) { event.preventDefault(); carouselDragged.current = false; } }}
                     >{content}</a>
                   ) : (
                     <button
                       className="coverflow__card"
                       style={cardStyle}
                       type="button"
-                      onClick={() => setActiveProject(index)}
+                      onClick={() => { if (carouselDragged.current) { carouselDragged.current = false; return; } setActiveProject(index); }}
                       key={project.name}
                       aria-label={`عرض مشروع ${project.name}`}
                     >{content}</button>
