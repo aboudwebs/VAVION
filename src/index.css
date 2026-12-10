@@ -1332,8 +1332,8 @@ em { color: var(--orange); font-style: normal; }
 
 /* Synchronized hero CTA rotations: same start, duration and rhythm, opposite directions. */
 @keyframes hero-cta-counterclockwise {
-  from { --gradient-angle: 0deg; }
-  to { --gradient-angle: -360deg; }
+  from { --gradient-angle: 180deg; }
+  to { --gradient-angle: -180deg; }
 }
 
 @keyframes hero-cta-clockwise {
