@@ -433,15 +433,21 @@ export default function App() {
                       );
                       return (
                         <div className={`coverflow__slide ${isActive ? "coverflow__slide--active" : ""}`} key={project.name}>
-                          {isActive ? (
-                            <a className="coverflow__card coverflow__card--active" href={project.url} target="_blank" rel="noreferrer" aria-label={`فتح موقع ${project.name}`}>
-                              {content}
-                            </a>
-                          ) : (
-                            <button className="coverflow__card" type="button" onClick={() => emblaApi?.scrollTo(index)} aria-label={`عرض مشروع ${project.name}`}>
-                              {content}
-                            </button>
-                          )}
+                          <a
+                            className={`coverflow__card ${isActive ? "coverflow__card--active" : ""}`}
+                            href={project.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={isActive ? `فتح موقع ${project.name}` : `عرض مشروع ${project.name}`}
+                            onClick={(event) => {
+                              if (!isActive) {
+                                event.preventDefault();
+                                emblaApi?.scrollTo(index);
+                              }
+                            }}
+                          >
+                            {content}
+                          </a>
                         </div>
                       );
                     })}
@@ -462,7 +468,7 @@ export default function App() {
                 </div>
                 <NextButton className="coverflow__arrow" disabled={nextBtnDisabled} onClick={onNextButtonClick} aria-label="المشروع التالي" />
               </div>
-              <div className="coverflow__details" aria-live="polite" key={portfolioProjects[activeProject].name}>
+              <div className="coverflow__details" aria-live="polite">
                 <div className="coverflow__details-heading">
                   <span>لمحة سريعة عن المشروع</span>
                   <h3>{portfolioProjects[activeProject].name}</h3>
