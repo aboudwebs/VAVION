@@ -1260,3 +1260,25 @@ em { color: var(--orange); font-style: normal; }
     filter: none !important;
   }
 }
+
+/* iPhone / touch screens: keep the animated CTA face, remove any outer shadow or glow. */
+@media (hover: none) and (pointer: coarse) {
+  .hero__actions .button,
+  .hero__actions .button:hover,
+  .hero__actions .button:active,
+  .hero__actions .button:focus {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    text-shadow: none !important;
+  }
+
+  .hero__actions .button::after,
+  .hero__actions .button:hover::after,
+  .hero__actions .button:active::after,
+  .hero__actions .button:focus::after {
+    opacity: 0 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+}
