@@ -1196,6 +1196,7 @@ em { color: var(--orange); font-style: normal; }
   filter: drop-shadow(0 0 18px rgba(240,120,50,.12));
 }
 .about__art .logo-orange { fill: #f07832; }
+.about__art .logo-split { fill: url(#logo-split); stroke: rgba(255,255,255,.82); stroke-width: 1.15; paint-order: stroke fill; }
 .about__art .logo-black { fill: #080808; stroke: rgba(255,255,255,.82); stroke-width: 1.15; paint-order: stroke fill; }
 .about__art .logo-word {
   font-family: Georgia, "Times New Roman", serif;
