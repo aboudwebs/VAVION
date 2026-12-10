@@ -1282,3 +1282,38 @@ em { color: var(--orange); font-style: normal; }
     -webkit-filter: none !important;
   }
 }
+
+/* Keep the two hero CTAs on one horizontal row, including narrow phones. */
+.hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__actions > .button {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .hero__actions {
+    flex-wrap: nowrap !important;
+    gap: clamp(6px, 2vw, 10px);
+  }
+
+  .hero__actions > .button {
+    min-height: 46px;
+    padding-inline: clamp(9px, 2.8vw, 15px);
+    gap: clamp(6px, 1.8vw, 10px);
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+
+  .hero__actions > .button svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+}
