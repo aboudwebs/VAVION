@@ -66,7 +66,7 @@ function MetricCounter({ value, prefix = "", suffix = "" }: { value: number; pre
 
     let frame = 0;
     let startTime = 0;
-    const duration = 1600;
+    const duration = 1000;
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
