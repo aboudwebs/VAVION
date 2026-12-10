@@ -12,7 +12,7 @@ export default function VavionLogo() {
         <path className="logo-orange" d="M420 178H458L474 211H405Z" />
       </g>
       <text className="logo-word" x="360" y="365" textAnchor="middle">
-        <tspan className="logo-orange">V</tspan><tspan className="logo-black">A</tspan><tspan className="logo-black">VION</tspan>
+        <tspan className="logo-orange">V</tspan><tspan className="logo-orange">A</tspan><tspan className="logo-black">VION</tspan>
       </text>
       <text className="logo-subtitle" x="360" y="432" textAnchor="middle">DEVELOPMENT</text>
     </svg>
