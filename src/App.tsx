@@ -577,6 +577,13 @@ export default function App() {
                 <a href="mailto:vavion.2030@gmail.com">Email</a>
                 <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
               </div>
+              <div className="footer__group footer__branches">
+                <b>Branches</b>
+                <span>الرياض، السعودية</span>
+                <span>المدينة المنورة، السعودية</span>
+                <span>هولندا</span>
+                <span>سوريا</span>
+              </div>
               <div className="footer__group">
                 <b>Legal</b>
                 <a href="#contact">Privacy inquiries</a>
