@@ -155,7 +155,7 @@ export default function App() {
   "رضا العملاء": "Client satisfaction",
   "نصنع التقنية التي تدفع": "We create technology that moves",
   "الأعمال للأمام.": "business forward.",
-  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
   "نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.": "We start with the goal and choose the technology that serves it. The best solutions feel simple to users, no matter how advanced they are behind the scenes.",
   "اكتشف خبراتنا": "Discover Our Expertise",
   "ما نقدّمه": "What We Do",
@@ -443,7 +443,7 @@ export default function App() {
             <div className="about__grid">
               <div className="about__copy">
                 <h2>نصنع التقنية التي تدفع <em>الأعمال للأمام.</em></h2>
-                <p className="lead">VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.</p>
+                <p className="lead">VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.</p>
                 <p>نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.</p>
                 <a className="text-link" href="#services">اكتشف خبراتنا <Icon name="arrow" size={18} /></a>
               </div>
