@@ -776,3 +776,86 @@ em { color: var(--orange); font-style: normal; }
     transition: none !important;
   }
 }
+
+
+/* Liquid glass treatment for the secondary header CTA */
+.header__actions .button--small {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .16) 0%,
+    rgba(255, 255, 255, .05) 50%,
+    rgba(255, 255, 255, .12) 100%
+  );
+  color: #fff;
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, .55),
+    inset -1.5px -1.5px 3px rgba(255, 255, 255, .25),
+    inset 0 0 12px rgba(255, 255, 255, .08),
+    0 10px 30px -6px rgba(0, 0, 0, .35);
+  animation: none;
+  transition:
+    transform 200ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 250ms ease,
+    background 250ms ease;
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
+
+.header__actions .button--small::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .7;
+  background: radial-gradient(
+    120% 70% at 50% 0%,
+    rgba(255, 255, 255, .35) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transition: opacity 250ms ease;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.header__actions .button--small::after {
+  content: none;
+}
+
+.header__actions .button--small:hover {
+  transform: scale(1.03);
+  border-color: rgba(255, 255, 255, .34);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, .22) 0%,
+    rgba(255, 255, 255, .08) 50%,
+    rgba(255, 255, 255, .16) 100%
+  );
+  color: #fff;
+  box-shadow:
+    inset 1.5px 1.5px 3px rgba(255, 255, 255, .7),
+    inset -1.5px -1.5px 3px rgba(255, 255, 255, .35),
+    inset 0 0 16px rgba(255, 255, 255, .12),
+    0 14px 36px -6px rgba(0, 0, 0, .45);
+}
+
+.header__actions .button--small:hover::before {
+  opacity: 1;
+}
+
+.header__actions .button--small:active {
+  transform: scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__actions .button--small {
+    animation: none !important;
+    transition: none !important;
+  }
+}
