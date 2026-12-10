@@ -479,8 +479,7 @@ em { color: var(--orange); font-style: normal; }
 
 
 @media (max-width: 700px) {
-  .coverflow__shell { padding: 12px 8px; }
-  .coverflow__slide { flex-basis: 88%; height: 285px; padding: 12px 8px; }
+  .coverflow__slide { flex-basis: 78%; height: 285px; padding: 12px 8px; }
   .coverflow__card-title { flex-basis: 52px; padding: 0 13px; }
   .coverflow__card-title strong { font-size: 14px; }
   .coverflow__card-title span { font-size: 8px; }
@@ -543,7 +542,7 @@ em { color: var(--orange); font-style: normal; }
   .services__grid { grid-template-columns: 1fr; }
   .service-card { min-height: 290px; }
   .section-heading--align { align-items: stretch; }
-  .coverflow__slide { flex-basis: 90%; height: 270px; padding: 10px 6px; }
+  .coverflow__slide { flex-basis: 82%; height: 270px; padding: 10px 6px; }
   .coverflow__card-title { flex-basis: 52px; padding: 0 13px; }
   .coverflow__card-title strong { font-size: 14px; }
   .coverflow__card-title span { font-size: 8px; }
