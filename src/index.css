@@ -630,3 +630,7 @@ em { color: var(--orange); font-style: normal; }
     transition-delay: 0ms !important;
   }
 }
+
+@media (max-width: 980px) {
+  .menu-button { display: grid; }
+}
