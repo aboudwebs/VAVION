@@ -605,10 +605,10 @@ export default function App() {
             <nav className="footer__links" aria-label="Footer navigation">
               <div className="footer__group">
                 <b>{isEnglish ? "Pages" : "الصفحات"}</b>
-                <a href="#about">من نحن</a>
-                <a href="#services">خدماتنا</a>
-                <a href="#work">أعمالنا</a>
-                <a href="#process">منهجيتنا</a>
+                <a href="#about">{isEnglish ? "About Us" : "من نحن"}</a>
+                <a href="#services">{isEnglish ? "Services" : "خدماتنا"}</a>
+                <a href="#work">{isEnglish ? "Our Work" : "أعمالنا"}</a>
+                <a href="#process">{isEnglish ? "Our Process" : "منهجيتنا"}</a>
               </div>
               <div className="footer__group">
                 <b>{isEnglish ? "Contact" : "التواصل"}</b>
