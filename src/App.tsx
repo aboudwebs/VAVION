@@ -193,6 +193,15 @@ export default function App() {
     "استكشف الموقع": "Explore website",
     "تصميم متجاوب": "Responsive design",
     "تجربة استخدام عصرية": "Modern user experience",
+  "Pages": "الصفحات",
+  "Socials": "التواصل",
+  "Legal": "قانوني",
+  "Account": "الحساب",
+  "Email": "البريد الإلكتروني",
+  "WhatsApp": "واتساب",
+  "Privacy inquiries": "استفسارات الخصوصية",
+  "Terms inquiries": "استفسارات الشروط",
+  "© 2026 VAVION. All rights reserved.": "© 2026 VAVION. جميع الحقوق محفوظة.",
   "فتح القائمة": "Open menu",
   "إغلاق القائمة": "Close menu"
 };
@@ -549,12 +558,41 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="container">
+        <div className="container footer__container">
           <div className="footer__top">
-            <div><Brand /><p>نبني تجارب رقمية ترفع سقف الممكن.</p></div>
-            <div className="footer__links"><div><b>روابط سريعة</b><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a></div><div><b>تواصل معنا</b><a href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a><a href="tel:+966538806338" dir="ltr">+966538806338</a></div><div><b>فروعنا</b><span>الرياض، السعودية</span><span>المدينة المنورة، السعودية</span><span>هولندا</span><span>سوريا</span></div></div>
+            <div className="footer__brand">
+              <a className="footer__identity" href="#home" aria-label="VAVION home">
+                <span className="footer__brand-mark" aria-hidden="true">V</span>
+                <span>VAVION</span>
+              </a>
+              <p>© 2026 VAVION. All rights reserved.</p>
+            </div>
+            <nav className="footer__links" aria-label="Footer navigation">
+              <div className="footer__group">
+                <b>Pages</b>
+                <a href="#about">من نحن</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#work">أعمالنا</a>
+                <a href="#process">منهجيتنا</a>
+              </div>
+              <div className="footer__group">
+                <b>Socials</b>
+                <a href="mailto:vavion.2030@gmail.com">Email</a>
+                <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
+              </div>
+              <div className="footer__group">
+                <b>Legal</b>
+                <a href="#contact">Privacy inquiries</a>
+                <a href="#contact">Terms inquiries</a>
+              </div>
+              <div className="footer__group">
+                <b>Account</b>
+                <a href="#contact">ابدأ مشروعك</a>
+                <a href="#home">العودة للأعلى ↑</a>
+              </div>
+            </nav>
           </div>
-          <div className="footer__bottom"><span>© 2025 VAVION DEVELOPMENT. جميع الحقوق محفوظة.</span><span>قسم البرمجة والتطوير الرقمي التابع لشركة VAVION</span><a href="#home">العودة للأعلى ↑</a></div>
+          <div className="footer__watermark" aria-hidden="true">VAVION</div>
         </div>
       </footer>
     </div>
