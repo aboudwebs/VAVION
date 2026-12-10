@@ -280,7 +280,7 @@ export default function App() {
       "",
       "تفاصيل الفكرة:",
       String(formData.get("message") || "لا توجد تفاصيل"),
-    ].join("\\n");
+    ].join("\n");
     const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
@@ -546,7 +546,7 @@ export default function App() {
               <div className="section-kicker"><span>07</span> لنبدأ</div>
               <h2>مشروعك القادم<br />يبدأ <em>بفكرة.</em></h2>
               <p>شاركنا ما تفكر فيه، وسنعود إليك خلال يوم عمل واحد لنبحث معاً كيف نحوّله إلى منتج استثنائي.</p>
-              <a className="whatsapp" href="https://wa.me/" target="_blank" rel="noreferrer"><Icon name="whatsapp" /> تواصل مباشرة عبر WhatsApp <span>↗</span></a>
+              <a className="whatsapp" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> تواصل مباشرة عبر WhatsApp <span>↗</span></a>
             </div>
             <form className="contact-form" onSubmit={submit}>
               <label>الاسم الكامل<input name="name" placeholder="اكتب اسمك" required /></label>
