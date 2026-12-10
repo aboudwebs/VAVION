@@ -1233,3 +1233,9 @@ em { color: var(--orange); font-style: normal; }
   font-size: clamp(10px, .82vw, 12px);
   letter-spacing: .01em;
 }
+
+
+/* Desktop-only logo sizing: keep the mobile size unchanged */
+@media (min-width: 981px) {
+  .about__art .art-core { width: min(24%, 105px); }
+}
