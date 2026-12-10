@@ -603,8 +603,8 @@ export default function App() {
               </div>
               <div className="footer__group">
                 <b>Socials</b>
-                <a href="mailto:vavion.2030@gmail.com">Email</a>
-                <a href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a className="footer__contact-value" href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a>
+                <a className="footer__contact-value" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer" dir="ltr">+966 53 880 6338</a>
               </div>
               <div className="footer__group footer__branches">
                 <b>Branches</b>
