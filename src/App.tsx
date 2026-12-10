@@ -623,11 +623,6 @@ export default function App() {
                 <span>{isEnglish ? "Damascus, Syria" : "سوريا، دمشق"}</span>
               </div>
               <div className="footer__group">
-                <b>{isEnglish ? "Legal" : "قانوني"}</b>
-                <a href="#contact">{isEnglish ? "Privacy inquiries" : "استفسارات الخصوصية"}</a>
-                <a href="#contact">{isEnglish ? "Terms inquiries" : "استفسارات الشروط"}</a>
-              </div>
-              <div className="footer__group">
                 <b>{isEnglish ? "Account" : "الحساب"}</b>
                 <a href="#contact">{isEnglish ? "Start a Project" : "ابدأ مشروعك"}</a>
                 <a href="#home">{isEnglish ? "Back to top ↑" : "العودة للأعلى ↑"}</a>
