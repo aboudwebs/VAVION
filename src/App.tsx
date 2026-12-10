@@ -230,9 +230,41 @@ export default function App() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const sendPlaneRef = useRef<SVGSVGElement | null>(null);
+  const sendResetTimer = useRef<number | null>(null);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
+
     setSent(true);
+    const plane = sendPlaneRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (plane && !reduceMotion) {
+      plane.animate(
+        [
+          { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+          { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
+          { transform: "translate(-88px, -42px) rotate(-17deg) scale(.48)", opacity: 0, offset: 1 },
+        ],
+        { duration: 560, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
+      );
+    }
+
+    sendResetTimer.current = window.setTimeout(() => {
+      setSent(false);
+      if (plane && !reduceMotion) {
+        plane.animate(
+          [
+            { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
+            { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
+          ],
+          { duration: 480, easing: "cubic-bezier(.2,.8,.3,1.15)", fill: "forwards" }
+        );
+      }
+      sendResetTimer.current = null;
+    }, 1600);
   };
 
   return (
@@ -407,7 +439,14 @@ export default function App() {
               </div>
               <label>نوع المشروع<select name="project" defaultValue=""><option value="" disabled>اختر نوع المشروع</option><option>موقع إلكتروني</option><option>تطبيق هاتف</option><option>متجر إلكتروني</option><option>نظام مخصص</option><option>خدمة أخرى</option></select></label>
               <label>حدثنا عن فكرتك<textarea name="message" rows={3} placeholder="ما الذي ترغب في بنائه؟" required /></label>
-              <button className="button" type="submit">{sent ? "تم استلام رسالتك" : "إرسال الطلب"} <Icon name={sent ? "check" : "arrow"} /></button>
+              <button className={`button send-button ${sent ? "send-button--sent" : ""}`} type="submit" aria-live="polite">
+                <span className="send-button__label">{sent ? "تم استلام رسالتك" : "إرسال الطلب"}</span>
+                <span className="send-plane" aria-hidden="true">
+                  <svg ref={sendPlaneRef} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z" />
+                  </svg>
+                </span>
+              </button>
             </form>
           </div>
         </section>
