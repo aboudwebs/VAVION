@@ -520,3 +520,113 @@ em { color: var(--orange); font-style: normal; }
     animation: none !important;
   }
 }
+
+
+/* Loop hamburger-to-close SVG animation */
+.menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  place-items: center;
+  color: #fff;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-button:hover { color: var(--orange-light); }
+.menu-button:focus-visible {
+  outline: 2px solid var(--orange-light);
+  outline-offset: 3px;
+}
+
+.menu-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+.menu-icon__bar,
+.menu-icon__loop,
+.menu-icon__cross {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-icon__bar {
+  opacity: 1;
+  stroke-dasharray: 17;
+  stroke-dashoffset: 0;
+  transition: opacity .42s cubic-bezier(.65,0,.35,1), stroke-dashoffset .42s cubic-bezier(.65,0,.35,1);
+}
+
+.menu-icon__bar--top,
+.menu-icon__bar--bottom {
+  transform-origin: right center;
+  transition: opacity .42s cubic-bezier(.65,0,.35,1), transform .45s cubic-bezier(.22,.8,.25,1);
+}
+
+.menu-icon__bar--middle {
+  transform-origin: right center;
+  transition: opacity .3s ease, transform .42s cubic-bezier(.22,.8,.25,1);
+}
+
+.menu-icon__loop {
+  opacity: 0;
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  transition: opacity .18s ease, stroke-dashoffset .42s cubic-bezier(.22,.8,.25,1);
+}
+
+.menu-icon__cross {
+  opacity: 0;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: opacity .16s ease, stroke-dashoffset .42s cubic-bezier(.22,.8,.25,1);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon__bar--top,
+.menu-button[aria-expanded="true"] .menu-icon__bar--bottom {
+  opacity: 0;
+  transform: translateX(3px) scaleX(.35);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon__bar--middle {
+  opacity: 0;
+  transform: translateX(7px) scaleX(0);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon__loop {
+  animation: menu-loop-trace .46s cubic-bezier(.22,.8,.25,1) both;
+}
+
+.menu-button[aria-expanded="true"] .menu-icon__loop--bottom {
+  animation-delay: .025s;
+}
+
+.menu-button[aria-expanded="true"] .menu-icon__cross {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition-delay: .18s;
+}
+
+@keyframes menu-loop-trace {
+  0% { opacity: 0; stroke-dashoffset: 32; }
+  12% { opacity: .8; }
+  58% { opacity: .8; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon__bar,
+  .menu-icon__loop,
+  .menu-icon__cross {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
