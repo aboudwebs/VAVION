@@ -272,7 +272,7 @@ export default function App() {
       <header className={`header ${headerHidden && !menuOpen ? "header--hidden" : ""}`}>
         <div className="container header__inner">
           <Brand compact />
-          <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="التنقل الرئيسي">
+          <nav id="mobile-navigation" className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="التنقل الرئيسي">
             <a href="#about" onClick={closeMenu}>من نحن</a>
             <a href="#services" onClick={closeMenu}>خدماتنا</a>
             <a href="#work" onClick={closeMenu}>أعمالنا</a>
@@ -282,8 +282,23 @@ export default function App() {
           <div className="header__actions">
             <button className="language" type="button" onClick={() => setIsEnglish((current) => !current)} aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "AR" : "EN"}</button>
             <a className="button button--small" href="#contact">ابدأ مشروعك <Icon name="arrow" size={17} /></a>
-            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="فتح القائمة" aria-expanded={menuOpen}>
-              <Icon name={menuOpen ? "close" : "menu"} />
+            <button
+              className="menu-button"
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? (isEnglish ? "Close menu" : "إغلاق القائمة") : (isEnglish ? "Open menu" : "فتح القائمة")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+            >
+              <svg className="menu-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path className="menu-icon__bar menu-icon__bar--top" d="M3.5 6.5H20.5" />
+                <path className="menu-icon__bar menu-icon__bar--middle" d="M3.5 12H20.5" />
+                <path className="menu-icon__bar menu-icon__bar--bottom" d="M3.5 17.5H20.5" />
+                <path className="menu-icon__loop menu-icon__loop--top" d="M4.5 6.5H13.5C20 6.5 20 17.5 13.5 17.5" />
+                <path className="menu-icon__loop menu-icon__loop--bottom" d="M4.5 17.5H13.5C20 17.5 20 6.5 13.5 6.5" />
+                <path className="menu-icon__cross menu-icon__cross--one" d="M7 7L17 17" />
+                <path className="menu-icon__cross menu-icon__cross--two" d="M7 17L17 7" />
+              </svg>
             </button>
           </div>
         </div>
