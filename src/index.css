@@ -1185,7 +1185,7 @@ em { color: var(--orange); font-style: normal; }
 
 /* Inline vector VAVION logo — transparent, scalable and responsive */
 .about__art .art-core {
-  width: min(48%, 210px);
+  width: min(24%, 105px);
   position: relative;
 }
 .about__art .art-core__logo {
