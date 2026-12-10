@@ -1243,11 +1243,18 @@ em { color: var(--orange); font-style: normal; }
   .about__art .art-core { width: min(24%, 105px); }
 }
 
-/* Touch devices: remove only the dark shadow behind the hero CTA; preserve its appearance and effects. */
+/* Touch devices: remove the CTA's outer glow/shadow without changing the animated button face. */
 @media (hover: none) and (pointer: coarse) {
   .hero__actions > .button,
   .hero__actions > .button:hover,
   .hero__actions > .button:active {
     box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+
+  .hero__actions > .button::after {
+    opacity: 0 !important;
+    filter: none !important;
   }
 }
