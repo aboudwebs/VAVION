@@ -1243,22 +1243,11 @@ em { color: var(--orange); font-style: normal; }
   .about__art .art-core { width: min(24%, 105px); }
 }
 
-
-/* iOS Safari: prevent sticky tap-hover from applying the dark shiny CTA state */
+/* Touch devices: remove only the dark shadow behind the hero CTA; preserve its appearance and effects. */
 @media (hover: none) and (pointer: coarse) {
   .hero__actions > .button,
   .hero__actions > .button:hover,
   .hero__actions > .button:active {
-    background: var(--orange) !important;
-    background-image: none !important;
-    color: #111 !important;
     box-shadow: none !important;
-    transform: none !important;
-    animation: none !important;
-  }
-  .hero__actions > .button::before,
-  .hero__actions > .button::after {
-    display: none !important;
-    content: none !important;
   }
 }
