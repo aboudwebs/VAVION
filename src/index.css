@@ -437,8 +437,8 @@ em { color: var(--orange); font-style: normal; }
 }
 .footer__links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
 }
 .footer__group {
   display: flex;
@@ -452,13 +452,14 @@ em { color: var(--orange); font-style: normal; }
   font-size: 13px;
   font-weight: 500;
 }
-.footer__group a {
+.footer__group a,
+.footer__group span {
   color: #a3a3a3;
   font-size: 12px;
   line-height: 1.6;
   text-decoration: none;
-  transition: color .22s ease;
 }
+.footer__group a { transition: color .22s ease; }
 .footer__group a:hover { color: #fff; }
 .footer__watermark {
   width: 100%;
