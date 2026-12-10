@@ -78,6 +78,7 @@ export default function App() {
     loop: true,
     direction: "rtl",
     slidesToScroll: 1,
+    duration: 38,
   });
   const { selectedIndex: activeProject, scrollSnaps, onDotButtonClick } = useCarouselIndicator(emblaApi);
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = useCarouselButtons(emblaApi);
@@ -422,7 +423,6 @@ export default function App() {
                         <>
                           <div className="coverflow__image">
                             <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.opacity = "0"; }} />
-                            <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
                             <i>↗</i>
                           </div>
                           <div className="coverflow__card-title">
@@ -460,7 +460,6 @@ export default function App() {
                     />
                   ))}
                 </div>
-                <span className="coverflow__counter">{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(portfolioProjects.length).padStart(2, "0")}</span>
                 <NextButton className="coverflow__arrow" disabled={nextBtnDisabled} onClick={onNextButtonClick} aria-label="المشروع التالي" />
               </div>
               <div className="coverflow__details" aria-live="polite" key={portfolioProjects[activeProject].name}>
