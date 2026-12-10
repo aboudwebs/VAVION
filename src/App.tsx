@@ -390,7 +390,7 @@ export default function App() {
             <p>نبني منتجات رقمية جريئة تجمع بين الاستراتيجية، التصميم، والتقنية لتمنح علامتك مساحة أكبر للنمو.</p>
             <div className="hero__actions">
               <a className="button" href="#work">اكتشف أعمالنا <Icon name="arrow" /></a>
-              <a className="text-link" href="#contact">ابدأ مشروعك <span>↗</span></a>
+              <a className="text-link" href="#contact">ابدأ مشروعك <Icon name="arrow" size={18} /></a>
             </div>
             <div className="hero__metrics">
               <div><strong>+68</strong><span>مشروعاً رقمياً</span></div>
