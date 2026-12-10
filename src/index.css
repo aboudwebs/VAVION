@@ -451,3 +451,72 @@ em { color: var(--orange); font-style: normal; }
   * { transition: none !important; }
   .orbit, .orbit i { animation: none !important; }
 }
+
+
+/*
+ * Paper Plane interaction adapted from UI Moments — Paper Plane (gallery/originals/actions.html).
+ * Copyright (c) 2026 guanmo-ai. Licensed under the MIT License.
+ * https://github.com/guanmo-ai/ui-moments/blob/main/LICENSE
+ */
+.contact-form .send-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.contact-form .send-button__label {
+  transition: color .25s ease, opacity .2s ease;
+}
+
+.contact-form .send-plane {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  transition: width .35s cubic-bezier(.3, 1.45, .5, 1), flex-basis .35s cubic-bezier(.3, 1.45, .5, 1), opacity .25s ease;
+}
+
+.contact-form .send-plane svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  transform: none;
+}
+
+.contact-form .send-button--sent .send-plane {
+  flex-basis: 0;
+  width: 0;
+  opacity: 0;
+}
+
+.contact-form .send-button--sent {
+  background: transparent;
+  color: var(--orange-light);
+  border-color: var(--orange);
+}
+
+.contact-form .send-button:focus-visible {
+  outline: 2px solid var(--orange-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .contact-form .send-button {
+    min-height: 52px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form .send-button,
+  .contact-form .send-button *,
+  .contact-form .send-plane {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
