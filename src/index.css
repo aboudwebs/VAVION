@@ -778,13 +778,13 @@ em { color: var(--orange); font-style: normal; }
 }
 
 
-/* Liquid glass treatment for the secondary header CTA */
-.header__actions .button--small {
+/* Liquid glass treatment for all secondary action links */
+.text-link,
+.service-card > a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 9999px;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, .16) 0%,
@@ -797,106 +797,34 @@ em { color: var(--orange); font-style: normal; }
     inset -1.5px -1.5px 3px rgba(255, 255, 255, .25),
     inset 0 0 12px rgba(255, 255, 255, .08),
     0 10px 30px -6px rgba(0, 0, 0, .35);
-  animation: none;
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
   transition:
     transform 200ms cubic-bezier(.22, 1, .36, 1),
     box-shadow 250ms ease,
-    background 250ms ease;
-  backdrop-filter: blur(10px) saturate(160%);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
+    background 250ms ease,
+    border-color 250ms ease;
 }
 
-.header__actions .button--small::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: .7;
-  background: radial-gradient(
-    120% 70% at 50% 0%,
-    rgba(255, 255, 255, .35) 0%,
-    rgba(255, 255, 255, 0) 60%
-  );
-  transition: opacity 250ms ease;
-  mask-image: none;
-  -webkit-mask-image: none;
-}
-
-.header__actions .button--small::after {
-  content: none;
-}
-
-.header__actions .button--small:hover {
-  transform: scale(1.03);
-  border-color: rgba(255, 255, 255, .34);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, .22) 0%,
-    rgba(255, 255, 255, .08) 50%,
-    rgba(255, 255, 255, .16) 100%
-  );
-  color: #fff;
-  box-shadow:
-    inset 1.5px 1.5px 3px rgba(255, 255, 255, .7),
-    inset -1.5px -1.5px 3px rgba(255, 255, 255, .35),
-    inset 0 0 16px rgba(255, 255, 255, .12),
-    0 14px 36px -6px rgba(0, 0, 0, .45);
-}
-
-.header__actions .button--small:hover::before {
-  opacity: 1;
-}
-
-.header__actions .button--small:active {
-  transform: scale(.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header__actions .button--small {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-
-/* Liquid glass for the secondary hero action */
-.hero__actions .text-link {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.text-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   min-height: 48px;
   padding: 10px 22px;
-  border: 1px solid rgba(255, 255, 255, .28);
   border-bottom: 1px solid rgba(255, 255, 255, .28);
   border-radius: 9999px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, .16) 0%,
-    rgba(255, 255, 255, .05) 50%,
-    rgba(255, 255, 255, .12) 100%
-  );
-  color: #fff;
   text-decoration: none;
-  box-shadow:
-    inset 1.5px 1.5px 2px rgba(255, 255, 255, .55),
-    inset -1.5px -1.5px 3px rgba(255, 255, 255, .25),
-    inset 0 0 12px rgba(255, 255, 255, .08),
-    0 10px 30px -6px rgba(0, 0, 0, .35);
-  backdrop-filter: blur(10px) saturate(160%);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  transition:
-    transform 200ms cubic-bezier(.22, 1, .36, 1),
-    box-shadow 250ms ease,
-    background 250ms ease;
 }
 
-.hero__actions .text-link::before {
+.service-card > a {
+  z-index: 1;
+  border-radius: 9999px;
+}
+
+.text-link::before,
+.service-card > a::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -912,13 +840,14 @@ em { color: var(--orange); font-style: normal; }
   transition: opacity 250ms ease;
 }
 
-.hero__actions .text-link > span {
+.text-link > span {
   position: relative;
   z-index: 1;
   color: #fff;
 }
 
-.hero__actions .text-link:hover {
+.text-link:hover,
+.service-card > a:hover {
   transform: scale(1.03);
   border-color: rgba(255, 255, 255, .34);
   border-bottom-color: rgba(255, 255, 255, .34);
@@ -936,11 +865,19 @@ em { color: var(--orange); font-style: normal; }
     0 14px 36px -6px rgba(0, 0, 0, .45);
 }
 
-.hero__actions .text-link:hover::before { opacity: 1; }
-.hero__actions .text-link:active { transform: scale(.98); }
+.text-link:hover::before,
+.service-card > a:hover::before {
+  opacity: 1;
+}
+
+.text-link:active,
+.service-card > a:active {
+  transform: scale(.98);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__actions .text-link {
+  .text-link,
+  .service-card > a {
     transition: none !important;
   }
 }
