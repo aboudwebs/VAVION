@@ -505,7 +505,7 @@ export default function App() {
         <section className="section why">
           <div className="container">
             <div className="section-heading">
-              <div><div className="section-kicker"><span>05</span> لماذا VAVION</div><h2>شريك تقني يفكّر<br /><em>بعقلية عملك.</em></h2></div>
+              <div><div className="section-kicker"><span>05</span> لماذا VAVION</div><h2><span className="why-heading__lead">شريك تقني يفكّر</span><em>بعقلية عملك.</em></h2></div>
               <p>لا نسلّم مشروعاً فقط، بل نبني شراكة مستمرة هدفها تحقيق قيمة حقيقية وقابلة للتوسع.</p>
             </div>
             <div className="why__grid">
