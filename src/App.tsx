@@ -575,7 +575,7 @@ export default function App() {
               <div className="footer__group">
                 <b>Socials</b>
                 <a href="mailto:vavion.2030@gmail.com">Email</a>
-                <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
+                <a href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </div>
               <div className="footer__group footer__branches">
                 <b>Branches</b>
