@@ -1215,7 +1215,7 @@ em { color: var(--orange); font-style: normal; }
   letter-spacing: 15px;
 }
 @media (max-width: 680px) {
-  .about__art .art-core { width: min(78%, 340px); }
+  .about__art .art-core { width: min(39%, 170px); }
   .about__art .logo-word { font-size: 104px; }
   .about__art .logo-subtitle { font-size: 34px; letter-spacing: 15px; }
 }
