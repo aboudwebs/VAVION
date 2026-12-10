@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
+import VavionLogo from "./components/VavionLogo";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCarouselButtons, PrevButton, NextButton } from "./components/ui/carousel-button";
 import { useCarouselIndicator, CarouselIndicator } from "./components/ui/carousel-indicator";
@@ -389,7 +390,7 @@ export default function App() {
               <div className="about__art" aria-hidden="true">
                 <div className="orbit orbit--one"><i /></div>
                 <div className="orbit orbit--two"><i /></div>
-                <div className="art-core"><img className="art-core__logo" src="/assets/vavion-full-logo.png" alt="VAVION DEVELOPMENT" /></div>
+                <div className="art-core"><VavionLogo /></div>
                 <div className="floating-label">DIGITAL<br />CRAFT</div>
               </div>
             </div>
