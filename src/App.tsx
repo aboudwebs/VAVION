@@ -414,8 +414,7 @@ export default function App() {
               }}
               tabIndex={0}
             >
-              <div className="coverflow__shell">
-                <div className="coverflow__viewport" ref={emblaRef}>
+              <div className="coverflow__viewport" ref={emblaRef}>
                   <div className="coverflow__container">
                     {portfolioProjects.map((project, index) => {
                       const isActive = index === activeProject;
@@ -448,7 +447,6 @@ export default function App() {
                     })}
                   </div>
                 </div>
-              </div>
               <div className="coverflow__controls">
                 <PrevButton className="coverflow__arrow" disabled={prevBtnDisabled} onClick={onPrevButtonClick} aria-label="المشروع السابق" />
                 <div className="coverflow__indicators" aria-label="اختيار المشروع">
