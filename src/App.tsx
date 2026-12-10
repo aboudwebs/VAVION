@@ -396,7 +396,7 @@ export default function App() {
               onPointerUp={(event) => {
                 if (carouselPointer.current === null) return;
                 const delta = event.clientX - carouselPointer.current;
-                carouselDragged.current = Math.abs(delta) > 45;
+                carouselDragged.current = Math.abs(delta) > 40;
                 if (carouselDragged.current) {
                   setActiveProject((current) => (current + (delta > 0 ? -1 : 1) + portfolioProjects.length) % portfolioProjects.length);
                 }
@@ -409,54 +409,53 @@ export default function App() {
               }}
               tabIndex={0}
             >
-              <div className="coverflow__stage">
-                {portfolioProjects.map((project, index) => {
-                  let offset = index - activeProject;
-                  if (offset > portfolioProjects.length / 2) offset -= portfolioProjects.length;
-                  if (offset < -portfolioProjects.length / 2) offset += portfolioProjects.length;
-                  if (Math.abs(offset) > 3) return null;
-                  const isActive = offset === 0;
-                  const cardStyle = {
-                    transform: `translateX(${offset * 66}%) translateZ(${-Math.abs(offset) * 105}px) rotateY(${offset * -34}deg) scale(${1 - Math.abs(offset) * 0.13})`,
-                    zIndex: 10 - Math.abs(offset),
-                    opacity: 1 - Math.abs(offset) * 0.17,
-                    filter: `brightness(${1 - Math.abs(offset) * 0.19})`,
-                  };
-                  const content = (
-                    <>
-                      <div className="coverflow__image">
-                        <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.opacity = "0"; }} />
-                        <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
-                        <i>↗</i>
-                      </div>
-                      <div className="coverflow__card-title">
-                        <span>{project.category}</span>
-                        <strong>{project.name}</strong>
-                      </div>
-                    </>
-                  );
-                  return isActive ? (
-                    <a
-                      className="coverflow__card coverflow__card--active"
-                      style={cardStyle}
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      key={project.name}
-                      aria-label={`فتح موقع ${project.name}`}
-                      onClick={(event) => { if (carouselDragged.current) { event.preventDefault(); carouselDragged.current = false; } }}
-                    >{content}</a>
-                  ) : (
-                    <button
-                      className="coverflow__card"
-                      style={cardStyle}
-                      type="button"
-                      onClick={() => { if (carouselDragged.current) { carouselDragged.current = false; return; } setActiveProject(index); }}
-                      key={project.name}
-                      aria-label={`عرض مشروع ${project.name}`}
-                    >{content}</button>
-                  );
-                })}
+              <div className="coverflow__shell">
+                <div className="coverflow__stage">
+                  <div
+                    className="coverflow__rotor"
+                    style={{ transform: `rotateY(${-activeProject * (360 / portfolioProjects.length)}deg)` }}
+                  >
+                    {portfolioProjects.map((project, index) => {
+                      const angle = 360 / portfolioProjects.length;
+                      const isActive = index === activeProject;
+                      const cardStyle = { transform: `rotateY(${index * angle}deg) translateZ(var(--carousel-radius))` };
+                      const content = (
+                        <>
+                          <div className="coverflow__image">
+                            <img src={project.preview} alt={`معاينة موقع ${project.name}`} loading="lazy" onError={(event) => { event.currentTarget.style.opacity = "0"; }} />
+                            <span>مشروع / {String(index + 1).padStart(2, "0")}</span>
+                            <i>↗</i>
+                          </div>
+                          <div className="coverflow__card-title">
+                            <span>{project.category}</span>
+                            <strong>{project.name}</strong>
+                          </div>
+                        </>
+                      );
+                      return isActive ? (
+                        <a
+                          className="coverflow__card coverflow__card--active"
+                          style={cardStyle}
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          key={project.name}
+                          aria-label={`فتح موقع ${project.name}`}
+                          onClick={(event) => { if (carouselDragged.current) { event.preventDefault(); carouselDragged.current = false; } }}
+                        >{content}</a>
+                      ) : (
+                        <button
+                          className="coverflow__card"
+                          style={cardStyle}
+                          type="button"
+                          onClick={() => { if (carouselDragged.current) { carouselDragged.current = false; return; } setActiveProject(index); }}
+                          key={project.name}
+                          aria-label={`عرض مشروع ${project.name}`}
+                        >{content}</button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
               <div className="coverflow__controls">
                 <button type="button" onClick={() => setActiveProject((current) => (current - 1 + portfolioProjects.length) % portfolioProjects.length)} aria-label="المشروع السابق">‹</button>
