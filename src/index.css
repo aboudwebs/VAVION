@@ -1482,31 +1482,7 @@ em {
     font-size: clamp(3.8rem, 17vw, 7rem);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-  /* Keep the VAVION orbit artwork moving on desktop and mobile. */
-  .about__art .orbit {
-    animation: orbit-turn-one 24s linear infinite, orbit-tilt-one 9s ease-in-out infinite alternate !important;
-    animation-play-state: running !important;
-  }
-  .about__art .orbit--two {
-    animation: orbit-turn-two 32s linear infinite, orbit-tilt-two 11s ease-in-out infinite alternate !important;
-    animation-play-state: running !important;
-  }
-  .about__art .orbit i {
-    animation: orbit-travel 9s linear infinite !important;
-    animation-play-state: running !important;
-  }
-  .about__art .orbit--two i {
-    animation-duration: 12s !important;
-    animation-direction: reverse !important;
-  }
-}
+
 /*
  * Paper Plane interaction adapted from UI Moments — Paper Plane (gallery/originals/actions.html).
  * Copyright (c) 2026 guanmo-ai. Licensed under the MIT License.
@@ -1562,17 +1538,7 @@ em {
     gap: 10px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .contact-form .send-button,
-  .contact-form .send-button *,
-  .contact-form .send-plane {
-    transition-duration: 0s !important;
-  }
-  .contact-form .send-button {
-    animation: shiny-rotate 3s linear infinite !important;
-    animation-play-state: running !important;
-  }
-}
+
 /* Loop hamburger-to-close SVG animation */
 .menu-button {
   display: none;
@@ -1670,15 +1636,7 @@ em {
     stroke-dashoffset: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .menu-icon__bar,
-  .menu-icon__loop,
-  .menu-icon__cross {
-    animation: none !important;
-    transition-duration: .01ms !important;
-    transition-delay: 0ms !important;
-  }
-}
+
 @media (max-width: 980px) {
   .menu-button {
     display: grid;
@@ -1809,24 +1767,20 @@ em {
     --gradient-angle: 360deg;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  /* Keep the branded CTA border motion active; only remove hover transitions. */
-  .button {
-    transition: none !important;
-  }
-  .hero__actions > .button:first-child {
-    animation: hero-cta-counterclockwise 3s linear infinite !important;
-    animation-play-state: running !important;
-  }
-  .hero__actions > .button:last-child {
-    animation: hero-cta-clockwise 2.85s linear infinite !important;
-    animation-play-state: running !important;
-  }
-}
+
 /* VAVION branded project selector — replaces the native OS select popup */
 .contact-form .project-field {
   position: relative;
   z-index: 4;
+}
+.contact-form .project-select-trigger[aria-invalid="true"] {
+  border-color: #ff8a65;
+}
+.contact-form .project-field__error {
+  margin: 8px 0 0;
+  color: #ff9a76;
+  font-size: 12px;
+  line-height: 1.5;
 }
 .contact-form .project-select-trigger {
   width: 100%;
@@ -2719,4 +2673,18 @@ em {
   text-align: center;
   white-space: nowrap;
   line-height: 1;
+}
+
+/* Respect the user's reduced-motion preference across every animated component. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
