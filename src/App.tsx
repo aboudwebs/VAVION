@@ -128,6 +128,297 @@ const projectTypeEnglish: Record<string, string> = {
   "خدمة أخرى": "Other Service",
 };
 
+
+const languageMap: Record<string, string> = {
+"التنقل الرئيسي": "Main navigation",
+"من نحن": "About Us",
+"خدماتنا": "Services",
+"أعمالنا": "Our Work",
+"منهجيتنا": "Our Process",
+"تواصل معنا": "Contact",
+"ابدأ مشروعك": "Start a Project",
+"نطوّر ما هو أبعد من المتوقع": "We build beyond expectations",
+"نحوّل الأفكار إلى تجارب رقمية": "We turn ideas into digital experiences",
+"تصنع الفرق.": "that make a difference.",
+"نبني منتجات رقمية جريئة تجمع بين الاستراتيجية، التصميم، والتقنية لتمنح علامتك مساحة أكبر للنمو.": "We build bold digital products that combine strategy, design, and technology to help your brand grow.",
+"اكتشف أعمالنا": "Explore Our Work",
+"اكتشف المزيد": "Scroll to explore",
+"مشروعاً رقمياً": "Digital projects",
+"قطاعاً مختلفاً": "Industries served",
+"رضا العملاء": "Client satisfaction",
+"نصنع التقنية التي تدفع": "We create technology that moves",
+"الأعمال للأمام.": "business forward.",
+"VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION GROUP. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+"نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.": "We start with the goal and choose the technology that serves it. The best solutions feel simple to users, no matter how advanced they are behind the scenes.",
+"اكتشف خبراتنا": "Discover Our Expertise",
+"ما نقدّمه": "What We Do",
+"حلول رقمية متكاملة.": "Complete digital solutions.",
+"من الفكرة إلى الإطلاق.": "From concept to launch.",
+"فريق متعدد الخبرات يعمل كوحدة واحدة لتحويل التحديات المعقدة إلى تجارب واضحة وفعّالة.": "A multidisciplinary team turning complex challenges into clear, effective experiences.",
+"تطوير المواقع": "Web Development",
+"مواقع سريعة، مرنة، ومصممة لتحويل الزوار إلى عملاء حقيقيين.": "Fast, flexible websites designed to turn visitors into real customers.",
+"تطبيقات الهواتف": "Mobile Applications",
+"تطبيقات iOS وAndroid بتجربة استخدام سلسة وأداء موثوق.": "iOS and Android apps with seamless experiences and reliable performance.",
+"المتاجر الإلكترونية": "E-commerce Stores",
+"تجارب تسوق متكاملة تدعم النمو وتبني ولاء العملاء.": "Complete shopping experiences that drive growth and customer loyalty.",
+"الأنظمة المخصصة": "Custom Systems",
+"حلول برمجية تُبنى حول احتياجات عملك وتتكامل مع أدواتك.": "Software solutions built around your business needs and integrated with your tools.",
+"تصميم UI/UX": "UI/UX Design",
+"واجهات مدروسة تجمع بين وضوح الاستخدام والتميز البصري.": "Thoughtful interfaces combining usability and visual distinction.",
+"الذكاء الاصطناعي": "Artificial Intelligence",
+"أتمتة ذكية ترفع الكفاءة وتحوّل البيانات إلى قرارات أسرع.": "Smart automation that boosts efficiency and turns data into faster decisions.",
+"أعمال مختارة": "Selected Work",
+"مشاريع": "Projects",
+"من أعمالنا.": "from our portfolio.",
+"مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.": "A selection of websites and platforms we've designed and developed, each with its own identity and experience.",
+"سيارات": "Automotive",
+"منصة عصرية وفاخرة لعالم السيارات": "A modern, premium automotive platform",
+"واجهة عصرية لعروض السيارات": "A modern showcase for vehicles",
+"أثاث": "Furniture",
+"معرض أثاث بتجربة رقمية راقية": "A refined digital furniture showroom",
+"منصة متخصصة بعالم السيارات": "A platform dedicated to the automotive world",
+"موقع إلكتروني": "Website",
+"موقع إلكتروني بهوية عصرية": "A website with a modern identity",
+"كهربائيات": "Electrical",
+"حلول وخدمات كهربائية": "Electrical solutions and services",
+"منزل وأثاث": "Home & Furniture",
+"تجربة تسوق للأثاث والمنزل": "A shopping experience for home and furniture",
+"لماذا VAVION": "Why VAVION",
+"شريك تقني يفكّر": "A technology partner that thinks",
+"بعقلية عملك.": "like your business.",
+"لا نسلّم مشروعاً فقط، بل نبني شراكة مستمرة هدفها تحقيق قيمة حقيقية وقابلة للتوسع.": "We don't just deliver projects. We build lasting partnerships focused on real, scalable value.",
+"دقة في التفاصيل": "Attention to Detail",
+"من أصغر حركة إلى أكبر قرار تقني، لا نترك شيئاً للصدفة.": "From the smallest interaction to the biggest technical decision, nothing is left to chance.",
+"وضوح كامل": "Complete Transparency",
+"تواصل مستمر، مراحل واضحة، وقرارات مبنية على بيانات.": "Ongoing communication, clear milestones, and data-driven decisions.",
+"جودة بلا مساومة": "Uncompromising Quality",
+"معايير عالية في التصميم، الكود، الأداء، والأمان.": "High standards in design, code, performance, and security.",
+"ابتكار له هدف": "Purposeful Innovation",
+"نستخدم الجديد حين يصنع فرقاً، لا لمجرد أنه جديد.": "We use new technology when it makes a difference, not just because it's new.",
+"كيف نعمل": "How We Work",
+"مسار واضح.": "A clear process.",
+"نتائج استثنائية.": "Exceptional results.",
+"منهجية مرنة تُبقيك قريباً من كل قرار، وتضمن أن يصل المنتج إلى السوق بأفضل صورة.": "A flexible process that keeps you involved in every decision and gets your product to market in its best form.",
+"الاستكشاف": "Discovery",
+"نفهم أهدافك، جمهورك، والسوق الذي تنافس فيه.": "We understand your goals, audience, and competitive market.",
+"التخطيط": "Planning",
+"نحوّل الرؤية إلى خريطة واضحة ومراحل قابلة للقياس.": "We turn the vision into a clear roadmap with measurable milestones.",
+"التصميم": "Design",
+"نصنع تجربة بصرية متكاملة ونختبر كل تفاصيلها.": "We craft a complete visual experience and test every detail.",
+"التطوير": "Development",
+"نبني المنتج بتقنيات حديثة ومعايير أداء عالية.": "We build with modern technologies and high performance standards.",
+"الإطلاق": "Launch",
+"نختبر، نطلق، ونواصل التحسين بالبيانات الفعلية.": "We test, launch, and keep improving with real-world data.",
+"تقنيات نثق بها لبناء منتجات قوية وقابلة للتوسع": "Technologies we trust to build powerful, scalable products",
+"لنبدأ": "Let's Begin",
+"مشروعك القادم": "Your next project",
+"يبدأ": "starts",
+"بفكرة.": "with an idea.",
+"شاركنا ما تفكر فيه، وسنعود إليك خلال يوم عمل واحد لنبحث معاً كيف نحوّله إلى منتج استثنائي.": "Tell us what you have in mind. We'll get back to you within one business day to explore how to turn it into an exceptional product.",
+"تواصل مباشرة عبر WhatsApp": "Contact us directly on WhatsApp",
+"الاسم الكامل": "Full Name",
+"اكتب اسمك": "Enter your name",
+"البريد الإلكتروني": "Email Address",
+"رقم الهاتف": "Phone Number",
+"نوع المشروع": "Project Type",
+"اختر نوع المشروع": "Select a project type",
+"تطبيق هاتف": "Mobile App",
+"متجر إلكتروني": "Online Store",
+"نظام مخصص": "Custom System",
+"خدمة أخرى": "Other Service",
+"حدثنا عن فكرتك": "Tell us about your idea",
+"ما الذي ترغب في بنائه؟": "What would you like to build?",
+"تم استلام رسالتك": "Your request has been received",
+"إرسال الطلب": "Send Request",
+"نبني تجارب رقمية ترفع سقف الممكن.": "We build digital experiences that push boundaries.",
+"روابط سريعة": "Quick Links",
+"فروعنا": "Our Locations",
+"الرياض، السعودية": "Riyadh, Saudi Arabia",
+"المدينة المنورة، السعودية": "Al Madinah, Saudi Arabia",
+"هولندا": "Netherlands",
+"سوريا": "Syria",
+"جميع الحقوق محفوظة.": "All rights reserved.",
+"قسم البرمجة والتطوير الرقمي التابع لشركة VAVION": "The software and digital development division of VAVION",
+"العودة للأعلى": "Back to top",
+"اطلب خدمة": "Request service",
+  "هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+  "مشروع /": "PROJECT /",
+  "معاينة موقع": "Preview website",
+  "لمحة سريعة عن المشروع": "Project overview",
+  "استكشف الموقع": "Explore website",
+  "تصميم متجاوب": "Responsive design",
+  "تجربة استخدام عصرية": "Modern user experience",
+"المملكة العربية السعودية، جدة": "Jeddah, Saudi Arabia",
+"المملكة العربية السعودية، المدينة المنورة": "Al Madinah, Saudi Arabia",
+"هولندا، أمستردام": "Amsterdam, Netherlands",
+"سوريا، دمشق": "Damascus, Syria",
+"فتح القائمة": "Open menu",
+"إغلاق القائمة": "Close menu"
+};
+const originalTextNodes = useRef(new WeakMap<Text, string>());
+const originalAttributes = useRef(new WeakMap<HTMLElement, Map<string, string>>());
+
+useEffect(() => {
+  const root = document.querySelector<HTMLElement>(".site-shell");
+  if (!root) return;
+
+  const direction = isEnglish ? "ltr" : "rtl";
+  root.setAttribute("dir", direction);
+  document.documentElement.lang = isEnglish ? "en" : "ar";
+  document.documentElement.dir = direction;
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (parent?.closest(".footer, .header, .contact-form, .coverflow, .hero__metric-value")) continue;
+
+    const textNode = node as Text;
+    let source = originalTextNodes.current.get(textNode);
+    if (source === undefined) {
+      source = textNode.nodeValue ?? "";
+      originalTextNodes.current.set(textNode, source);
+    }
+
+    const trimmed = source.trim();
+    if (!trimmed) continue;
+    const translated = isEnglish ? languageMap[trimmed] ?? trimmed : trimmed;
+    const start = source.indexOf(trimmed);
+    textNode.nodeValue = source.slice(0, start) + translated + source.slice(start + trimmed.length);
+  }
+
+  root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
+    if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
+
+    let attributes = originalAttributes.current.get(element);
+    if (!attributes) {
+      attributes = new Map<string, string>();
+      originalAttributes.current.set(element, attributes);
+    }
+
+    ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
+      const current = element.getAttribute(attribute);
+      if (current === null) return;
+      if (!attributes!.has(attribute)) attributes!.set(attribute, current);
+      const source = attributes!.get(attribute)!;
+      element.setAttribute(attribute, isEnglish ? languageMap[source] ?? source : source);
+    });
+  });
+}, [isEnglish]);
+
+const lastScrollY = useRef(0);
+
+useEffect(() => {
+  lastScrollY.current = window.scrollY;
+
+  const handleScroll = () => {
+    const currentY = window.scrollY;
+    const difference = currentY - lastScrollY.current;
+
+    if (menuOpen || currentY < 40) {
+      setHeaderHidden(false);
+    } else if (difference > 5) {
+      setHeaderHidden(true);
+    } else if (difference < -5) {
+      setHeaderHidden(false);
+    }
+
+    lastScrollY.current = currentY;
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  return () => window.removeEventListener("scroll", handleScroll);
+}, [menuOpen]);
+
+const closeMenu = () => setMenuOpen(false);
+const sendPlaneRef = useRef<SVGSVGElement | null>(null);
+const sendResetTimer = useRef<number | null>(null);
+const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+const projectFieldRef = useRef<HTMLDivElement | null>(null);
+const sendPlaneAnimationRef = useRef<Animation | null>(null);
+
+useEffect(() => {
+  return () => {
+    if (sendResetTimer.current !== null) {
+      window.clearTimeout(sendResetTimer.current);
+      sendResetTimer.current = null;
+    }
+    sendPlaneAnimationRef.current?.cancel();
+    sendPlaneAnimationRef.current = null;
+  };
+}, []);
+
+useEffect(() => {
+  if (!projectMenuOpen) return;
+
+  const closeOnOutsidePointer = (event: PointerEvent) => {
+    if (!projectFieldRef.current?.contains(event.target as Node)) {
+      setProjectMenuOpen(false);
+    }
+  };
+
+  document.addEventListener("pointerdown", closeOnOutsidePointer);
+  return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+}, [projectMenuOpen]);
+
+const submit = (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  if (!selectedProject) {
+    setProjectError(true);
+    projectTriggerRef.current?.focus();
+    return;
+  }
+  setProjectError(false);
+  const formData = new FormData(event.currentTarget);
+  formData.set("project", isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject);
+  const requestMessage = [
+    isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
+    "",
+    `${isEnglish ? "Name" : "الاسم"}: ${formData.get("name") || (isEnglish ? "Not provided" : "غير محدد")}`,
+    `${isEnglish ? "Email" : "البريد الإلكتروني"}: ${formData.get("email") || (isEnglish ? "Not provided" : "غير محدد")}`,
+    `${isEnglish ? "Phone" : "رقم الهاتف"}: ${formData.get("phone") || (isEnglish ? "Not provided" : "غير محدد")}`,
+    `${isEnglish ? "Project Type" : "نوع المشروع"}: ${formData.get("project") || (isEnglish ? "Not provided" : "غير محدد")}`,
+    "",
+    isEnglish ? "Project Details:" : "تفاصيل الفكرة:",
+    String(formData.get("message") || (isEnglish ? "No details provided" : "لا توجد تفاصيل")),
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+  if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
+
+  setSent(true);
+  const plane = sendPlaneRef.current;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (plane && !reduceMotion) {
+    sendPlaneAnimationRef.current?.cancel();
+    sendPlaneAnimationRef.current = plane.animate(
+      [
+        { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
+        { transform: "translate(-88px, -42px) rotate(-17deg) scale(.48)", opacity: 0, offset: 1 },
+      ],
+      { duration: 560, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
+    );
+  }
+
+  sendResetTimer.current = window.setTimeout(() => {
+    setSent(false);
+    if (plane && !reduceMotion) {
+      sendPlaneAnimationRef.current?.cancel();
+      sendPlaneAnimationRef.current = plane.animate(
+        [
+          { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
+          { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
+        ],
+        { duration: 480, easing: "cubic-bezier(.2,.8,.3,1.15)", fill: "forwards" }
+      );
+    }
+    sendResetTimer.current = null;
+  }, 1600);
+};
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -145,295 +436,7 @@ export default function App() {
   });
   const { selectedIndex: activeProject, scrollSnaps, onDotButtonClick } = useCarouselIndicator(emblaApi);
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = useCarouselButtons(emblaApi);
-  const languageMap: Record<string, string> = {
-  "التنقل الرئيسي": "Main navigation",
-  "من نحن": "About Us",
-  "خدماتنا": "Services",
-  "أعمالنا": "Our Work",
-  "منهجيتنا": "Our Process",
-  "تواصل معنا": "Contact",
-  "ابدأ مشروعك": "Start a Project",
-  "نطوّر ما هو أبعد من المتوقع": "We build beyond expectations",
-  "نحوّل الأفكار إلى تجارب رقمية": "We turn ideas into digital experiences",
-  "تصنع الفرق.": "that make a difference.",
-  "نبني منتجات رقمية جريئة تجمع بين الاستراتيجية، التصميم، والتقنية لتمنح علامتك مساحة أكبر للنمو.": "We build bold digital products that combine strategy, design, and technology to help your brand grow.",
-  "اكتشف أعمالنا": "Explore Our Work",
-  "اكتشف المزيد": "Scroll to explore",
-  "مشروعاً رقمياً": "Digital projects",
-  "قطاعاً مختلفاً": "Industries served",
-  "رضا العملاء": "Client satisfaction",
-  "نصنع التقنية التي تدفع": "We create technology that moves",
-  "الأعمال للأمام.": "business forward.",
-  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION GROUP. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
-  "نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.": "We start with the goal and choose the technology that serves it. The best solutions feel simple to users, no matter how advanced they are behind the scenes.",
-  "اكتشف خبراتنا": "Discover Our Expertise",
-  "ما نقدّمه": "What We Do",
-  "حلول رقمية متكاملة.": "Complete digital solutions.",
-  "من الفكرة إلى الإطلاق.": "From concept to launch.",
-  "فريق متعدد الخبرات يعمل كوحدة واحدة لتحويل التحديات المعقدة إلى تجارب واضحة وفعّالة.": "A multidisciplinary team turning complex challenges into clear, effective experiences.",
-  "تطوير المواقع": "Web Development",
-  "مواقع سريعة، مرنة، ومصممة لتحويل الزوار إلى عملاء حقيقيين.": "Fast, flexible websites designed to turn visitors into real customers.",
-  "تطبيقات الهواتف": "Mobile Applications",
-  "تطبيقات iOS وAndroid بتجربة استخدام سلسة وأداء موثوق.": "iOS and Android apps with seamless experiences and reliable performance.",
-  "المتاجر الإلكترونية": "E-commerce Stores",
-  "تجارب تسوق متكاملة تدعم النمو وتبني ولاء العملاء.": "Complete shopping experiences that drive growth and customer loyalty.",
-  "الأنظمة المخصصة": "Custom Systems",
-  "حلول برمجية تُبنى حول احتياجات عملك وتتكامل مع أدواتك.": "Software solutions built around your business needs and integrated with your tools.",
-  "تصميم UI/UX": "UI/UX Design",
-  "واجهات مدروسة تجمع بين وضوح الاستخدام والتميز البصري.": "Thoughtful interfaces combining usability and visual distinction.",
-  "الذكاء الاصطناعي": "Artificial Intelligence",
-  "أتمتة ذكية ترفع الكفاءة وتحوّل البيانات إلى قرارات أسرع.": "Smart automation that boosts efficiency and turns data into faster decisions.",
-  "أعمال مختارة": "Selected Work",
-  "مشاريع": "Projects",
-  "من أعمالنا.": "from our portfolio.",
-  "مجموعة من المواقع والمنصات التي صممناها وطوّرناها، لكل مشروع هويته وتجربته الخاصة.": "A selection of websites and platforms we've designed and developed, each with its own identity and experience.",
-  "سيارات": "Automotive",
-  "منصة عصرية وفاخرة لعالم السيارات": "A modern, premium automotive platform",
-  "واجهة عصرية لعروض السيارات": "A modern showcase for vehicles",
-  "أثاث": "Furniture",
-  "معرض أثاث بتجربة رقمية راقية": "A refined digital furniture showroom",
-  "منصة متخصصة بعالم السيارات": "A platform dedicated to the automotive world",
-  "موقع إلكتروني": "Website",
-  "موقع إلكتروني بهوية عصرية": "A website with a modern identity",
-  "كهربائيات": "Electrical",
-  "حلول وخدمات كهربائية": "Electrical solutions and services",
-  "منزل وأثاث": "Home & Furniture",
-  "تجربة تسوق للأثاث والمنزل": "A shopping experience for home and furniture",
-  "لماذا VAVION": "Why VAVION",
-  "شريك تقني يفكّر": "A technology partner that thinks",
-  "بعقلية عملك.": "like your business.",
-  "لا نسلّم مشروعاً فقط، بل نبني شراكة مستمرة هدفها تحقيق قيمة حقيقية وقابلة للتوسع.": "We don't just deliver projects. We build lasting partnerships focused on real, scalable value.",
-  "دقة في التفاصيل": "Attention to Detail",
-  "من أصغر حركة إلى أكبر قرار تقني، لا نترك شيئاً للصدفة.": "From the smallest interaction to the biggest technical decision, nothing is left to chance.",
-  "وضوح كامل": "Complete Transparency",
-  "تواصل مستمر، مراحل واضحة، وقرارات مبنية على بيانات.": "Ongoing communication, clear milestones, and data-driven decisions.",
-  "جودة بلا مساومة": "Uncompromising Quality",
-  "معايير عالية في التصميم، الكود، الأداء، والأمان.": "High standards in design, code, performance, and security.",
-  "ابتكار له هدف": "Purposeful Innovation",
-  "نستخدم الجديد حين يصنع فرقاً، لا لمجرد أنه جديد.": "We use new technology when it makes a difference, not just because it's new.",
-  "كيف نعمل": "How We Work",
-  "مسار واضح.": "A clear process.",
-  "نتائج استثنائية.": "Exceptional results.",
-  "منهجية مرنة تُبقيك قريباً من كل قرار، وتضمن أن يصل المنتج إلى السوق بأفضل صورة.": "A flexible process that keeps you involved in every decision and gets your product to market in its best form.",
-  "الاستكشاف": "Discovery",
-  "نفهم أهدافك، جمهورك، والسوق الذي تنافس فيه.": "We understand your goals, audience, and competitive market.",
-  "التخطيط": "Planning",
-  "نحوّل الرؤية إلى خريطة واضحة ومراحل قابلة للقياس.": "We turn the vision into a clear roadmap with measurable milestones.",
-  "التصميم": "Design",
-  "نصنع تجربة بصرية متكاملة ونختبر كل تفاصيلها.": "We craft a complete visual experience and test every detail.",
-  "التطوير": "Development",
-  "نبني المنتج بتقنيات حديثة ومعايير أداء عالية.": "We build with modern technologies and high performance standards.",
-  "الإطلاق": "Launch",
-  "نختبر، نطلق، ونواصل التحسين بالبيانات الفعلية.": "We test, launch, and keep improving with real-world data.",
-  "تقنيات نثق بها لبناء منتجات قوية وقابلة للتوسع": "Technologies we trust to build powerful, scalable products",
-  "لنبدأ": "Let's Begin",
-  "مشروعك القادم": "Your next project",
-  "يبدأ": "starts",
-  "بفكرة.": "with an idea.",
-  "شاركنا ما تفكر فيه، وسنعود إليك خلال يوم عمل واحد لنبحث معاً كيف نحوّله إلى منتج استثنائي.": "Tell us what you have in mind. We'll get back to you within one business day to explore how to turn it into an exceptional product.",
-  "تواصل مباشرة عبر WhatsApp": "Contact us directly on WhatsApp",
-  "الاسم الكامل": "Full Name",
-  "اكتب اسمك": "Enter your name",
-  "البريد الإلكتروني": "Email Address",
-  "رقم الهاتف": "Phone Number",
-  "نوع المشروع": "Project Type",
-  "اختر نوع المشروع": "Select a project type",
-  "تطبيق هاتف": "Mobile App",
-  "متجر إلكتروني": "Online Store",
-  "نظام مخصص": "Custom System",
-  "خدمة أخرى": "Other Service",
-  "حدثنا عن فكرتك": "Tell us about your idea",
-  "ما الذي ترغب في بنائه؟": "What would you like to build?",
-  "تم استلام رسالتك": "Your request has been received",
-  "إرسال الطلب": "Send Request",
-  "نبني تجارب رقمية ترفع سقف الممكن.": "We build digital experiences that push boundaries.",
-  "روابط سريعة": "Quick Links",
-  "فروعنا": "Our Locations",
-  "الرياض، السعودية": "Riyadh, Saudi Arabia",
-  "المدينة المنورة، السعودية": "Al Madinah, Saudi Arabia",
-  "هولندا": "Netherlands",
-  "سوريا": "Syria",
-  "جميع الحقوق محفوظة.": "All rights reserved.",
-  "قسم البرمجة والتطوير الرقمي التابع لشركة VAVION": "The software and digital development division of VAVION",
-  "العودة للأعلى": "Back to top",
-  "اطلب خدمة": "Request service",
-    "هو الذراع التقني لشركة VAVION، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
-    "مشروع /": "PROJECT /",
-    "معاينة موقع": "Preview website",
-    "لمحة سريعة عن المشروع": "Project overview",
-    "استكشف الموقع": "Explore website",
-    "تصميم متجاوب": "Responsive design",
-    "تجربة استخدام عصرية": "Modern user experience",
-  "المملكة العربية السعودية، جدة": "Jeddah, Saudi Arabia",
-  "المملكة العربية السعودية، المدينة المنورة": "Al Madinah, Saudi Arabia",
-  "هولندا، أمستردام": "Amsterdam, Netherlands",
-  "سوريا، دمشق": "Damascus, Syria",
-  "فتح القائمة": "Open menu",
-  "إغلاق القائمة": "Close menu"
-};
-  const originalTextNodes = useRef(new WeakMap<Text, string>());
-  const originalAttributes = useRef(new WeakMap<HTMLElement, Map<string, string>>());
 
-  useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".site-shell");
-    if (!root) return;
-
-    const direction = isEnglish ? "ltr" : "rtl";
-    root.setAttribute("dir", direction);
-    document.documentElement.lang = isEnglish ? "en" : "ar";
-    document.documentElement.dir = direction;
-
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node: Node | null;
-    while ((node = walker.nextNode())) {
-      const parent = node.parentElement;
-      if (parent?.closest(".footer, .header, .contact-form, .coverflow, .hero__metric-value")) continue;
-
-      const textNode = node as Text;
-      let source = originalTextNodes.current.get(textNode);
-      if (source === undefined) {
-        source = textNode.nodeValue ?? "";
-        originalTextNodes.current.set(textNode, source);
-      }
-
-      const trimmed = source.trim();
-      if (!trimmed) continue;
-      const translated = isEnglish ? languageMap[trimmed] ?? trimmed : trimmed;
-      const start = source.indexOf(trimmed);
-      textNode.nodeValue = source.slice(0, start) + translated + source.slice(start + trimmed.length);
-    }
-
-    root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
-      if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
-
-      let attributes = originalAttributes.current.get(element);
-      if (!attributes) {
-        attributes = new Map<string, string>();
-        originalAttributes.current.set(element, attributes);
-      }
-
-      ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
-        const current = element.getAttribute(attribute);
-        if (current === null) return;
-        if (!attributes!.has(attribute)) attributes!.set(attribute, current);
-        const source = attributes!.get(attribute)!;
-        element.setAttribute(attribute, isEnglish ? languageMap[source] ?? source : source);
-      });
-    });
-  }, [isEnglish]);
-
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    lastScrollY.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const difference = currentY - lastScrollY.current;
-
-      if (menuOpen || currentY < 40) {
-        setHeaderHidden(false);
-      } else if (difference > 5) {
-        setHeaderHidden(true);
-      } else if (difference < -5) {
-        setHeaderHidden(false);
-      }
-
-      lastScrollY.current = currentY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [menuOpen]);
-
-  const closeMenu = () => setMenuOpen(false);
-  const sendPlaneRef = useRef<SVGSVGElement | null>(null);
-  const sendResetTimer = useRef<number | null>(null);
-  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const projectFieldRef = useRef<HTMLDivElement | null>(null);
-  const sendPlaneAnimationRef = useRef<Animation | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (sendResetTimer.current !== null) {
-        window.clearTimeout(sendResetTimer.current);
-        sendResetTimer.current = null;
-      }
-      sendPlaneAnimationRef.current?.cancel();
-      sendPlaneAnimationRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!projectMenuOpen) return;
-
-    const closeOnOutsidePointer = (event: PointerEvent) => {
-      if (!projectFieldRef.current?.contains(event.target as Node)) {
-        setProjectMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", closeOnOutsidePointer);
-    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
-  }, [projectMenuOpen]);
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!selectedProject) {
-      setProjectError(true);
-      projectTriggerRef.current?.focus();
-      return;
-    }
-    setProjectError(false);
-    const formData = new FormData(event.currentTarget);
-    formData.set("project", isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject);
-    const requestMessage = [
-      isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
-      "",
-      `${isEnglish ? "Name" : "الاسم"}: ${formData.get("name") || (isEnglish ? "Not provided" : "غير محدد")}`,
-      `${isEnglish ? "Email" : "البريد الإلكتروني"}: ${formData.get("email") || (isEnglish ? "Not provided" : "غير محدد")}`,
-      `${isEnglish ? "Phone" : "رقم الهاتف"}: ${formData.get("phone") || (isEnglish ? "Not provided" : "غير محدد")}`,
-      `${isEnglish ? "Project Type" : "نوع المشروع"}: ${formData.get("project") || (isEnglish ? "Not provided" : "غير محدد")}`,
-      "",
-      isEnglish ? "Project Details:" : "تفاصيل الفكرة:",
-      String(formData.get("message") || (isEnglish ? "No details provided" : "لا توجد تفاصيل")),
-    ].join("\n");
-    const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-
-    if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
-
-    setSent(true);
-    const plane = sendPlaneRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (plane && !reduceMotion) {
-      sendPlaneAnimationRef.current?.cancel();
-      sendPlaneAnimationRef.current = plane.animate(
-        [
-          { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-          { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
-          { transform: "translate(-88px, -42px) rotate(-17deg) scale(.48)", opacity: 0, offset: 1 },
-        ],
-        { duration: 560, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
-      );
-    }
-
-    sendResetTimer.current = window.setTimeout(() => {
-      setSent(false);
-      if (plane && !reduceMotion) {
-        sendPlaneAnimationRef.current?.cancel();
-        sendPlaneAnimationRef.current = plane.animate(
-          [
-            { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
-            { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
-          ],
-          { duration: 480, easing: "cubic-bezier(.2,.8,.3,1.15)", fill: "forwards" }
-        );
-      }
-      sendResetTimer.current = null;
-    }, 1600);
-  };
 
   return (
     <div className="site-shell" dir={isEnglish ? "ltr" : "rtl"}>
