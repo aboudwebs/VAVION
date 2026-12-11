@@ -101,7 +101,6 @@ const portfolioProjects = [
   { name: "LIVORA", category: "أثاث", description: "معرض أثاث بتجربة رقمية راقية", url: "https://livora-7u3a.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://livora-7u3a.onrender.com/" },
   { name: "Titan Motors", category: "سيارات", description: "منصة متخصصة بعالم السيارات", url: "https://titan-motors.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://titan-motors.onrender.com" },
   { name: "Zadona", category: "موقع إلكتروني", description: "موقع إلكتروني بهوية عصرية", url: "https://zadona-syr.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://zadona-syr.onrender.com" },
-  { name: "Alhaytham Electric", category: "كهربائيات", description: "حلول وخدمات كهربائية", url: "https://alhaytham-electric-03cl.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://alhaytham-electric-03cl.onrender.com" },
   { name: "Pianno Home", category: "منزل وأثاث", description: "تجربة تسوق للأثاث والمنزل", url: "https://pianno-home.onrender.com", preview: "https://image.thum.io/get/width/1100/noanimate/https://pianno-home.onrender.com" },
 ];
 
