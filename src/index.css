@@ -621,6 +621,10 @@ em { color: var(--orange); font-style: normal; }
   justify-content: center;
   gap: 12px;
   overflow: hidden;
+  /* Keep the same continuous rotating shine as the hero CTAs on desktop and mobile. */
+  animation: shiny-rotate 3s linear infinite !important;
+  animation-play-state: running !important;
+  will-change: --gradient-angle;
 }
 
 .contact-form .send-button__label {
