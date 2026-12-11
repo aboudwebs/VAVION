@@ -255,170 +255,6 @@ const languageMap: Record<string, string> = {
 "فتح القائمة": "Open menu",
 "إغلاق القائمة": "Close menu"
 };
-const originalTextNodes = useRef(new WeakMap<Text, string>());
-const originalAttributes = useRef(new WeakMap<HTMLElement, Map<string, string>>());
-
-useEffect(() => {
-  const root = document.querySelector<HTMLElement>(".site-shell");
-  if (!root) return;
-
-  const direction = isEnglish ? "ltr" : "rtl";
-  root.setAttribute("dir", direction);
-  document.documentElement.lang = isEnglish ? "en" : "ar";
-  document.documentElement.dir = direction;
-
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let node: Node | null;
-  while ((node = walker.nextNode())) {
-    const parent = node.parentElement;
-    if (parent?.closest(".footer, .header, .contact-form, .coverflow, .hero__metric-value")) continue;
-
-    const textNode = node as Text;
-    let source = originalTextNodes.current.get(textNode);
-    if (source === undefined) {
-      source = textNode.nodeValue ?? "";
-      originalTextNodes.current.set(textNode, source);
-    }
-
-    const trimmed = source.trim();
-    if (!trimmed) continue;
-    const translated = isEnglish ? languageMap[trimmed] ?? trimmed : trimmed;
-    const start = source.indexOf(trimmed);
-    textNode.nodeValue = source.slice(0, start) + translated + source.slice(start + trimmed.length);
-  }
-
-  root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
-    if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
-
-    let attributes = originalAttributes.current.get(element);
-    if (!attributes) {
-      attributes = new Map<string, string>();
-      originalAttributes.current.set(element, attributes);
-    }
-
-    ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
-      const current = element.getAttribute(attribute);
-      if (current === null) return;
-      if (!attributes!.has(attribute)) attributes!.set(attribute, current);
-      const source = attributes!.get(attribute)!;
-      element.setAttribute(attribute, isEnglish ? languageMap[source] ?? source : source);
-    });
-  });
-}, [isEnglish]);
-
-const lastScrollY = useRef(0);
-
-useEffect(() => {
-  lastScrollY.current = window.scrollY;
-
-  const handleScroll = () => {
-    const currentY = window.scrollY;
-    const difference = currentY - lastScrollY.current;
-
-    if (menuOpen || currentY < 40) {
-      setHeaderHidden(false);
-    } else if (difference > 5) {
-      setHeaderHidden(true);
-    } else if (difference < -5) {
-      setHeaderHidden(false);
-    }
-
-    lastScrollY.current = currentY;
-  };
-
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  return () => window.removeEventListener("scroll", handleScroll);
-}, [menuOpen]);
-
-const closeMenu = () => setMenuOpen(false);
-const sendPlaneRef = useRef<SVGSVGElement | null>(null);
-const sendResetTimer = useRef<number | null>(null);
-const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
-const projectFieldRef = useRef<HTMLDivElement | null>(null);
-const sendPlaneAnimationRef = useRef<Animation | null>(null);
-
-useEffect(() => {
-  return () => {
-    if (sendResetTimer.current !== null) {
-      window.clearTimeout(sendResetTimer.current);
-      sendResetTimer.current = null;
-    }
-    sendPlaneAnimationRef.current?.cancel();
-    sendPlaneAnimationRef.current = null;
-  };
-}, []);
-
-useEffect(() => {
-  if (!projectMenuOpen) return;
-
-  const closeOnOutsidePointer = (event: PointerEvent) => {
-    if (!projectFieldRef.current?.contains(event.target as Node)) {
-      setProjectMenuOpen(false);
-    }
-  };
-
-  document.addEventListener("pointerdown", closeOnOutsidePointer);
-  return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
-}, [projectMenuOpen]);
-
-const submit = (event: FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  if (!selectedProject) {
-    setProjectError(true);
-    projectTriggerRef.current?.focus();
-    return;
-  }
-  setProjectError(false);
-  const formData = new FormData(event.currentTarget);
-  formData.set("project", isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject);
-  const requestMessage = [
-    isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
-    "",
-    `${isEnglish ? "Name" : "الاسم"}: ${formData.get("name") || (isEnglish ? "Not provided" : "غير محدد")}`,
-    `${isEnglish ? "Email" : "البريد الإلكتروني"}: ${formData.get("email") || (isEnglish ? "Not provided" : "غير محدد")}`,
-    `${isEnglish ? "Phone" : "رقم الهاتف"}: ${formData.get("phone") || (isEnglish ? "Not provided" : "غير محدد")}`,
-    `${isEnglish ? "Project Type" : "نوع المشروع"}: ${formData.get("project") || (isEnglish ? "Not provided" : "غير محدد")}`,
-    "",
-    isEnglish ? "Project Details:" : "تفاصيل الفكرة:",
-    String(formData.get("message") || (isEnglish ? "No details provided" : "لا توجد تفاصيل")),
-  ].join("\n");
-  const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-
-  if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
-
-  setSent(true);
-  const plane = sendPlaneRef.current;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (plane && !reduceMotion) {
-    sendPlaneAnimationRef.current?.cancel();
-    sendPlaneAnimationRef.current = plane.animate(
-      [
-        { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
-        { transform: "translate(-88px, -42px) rotate(-17deg) scale(.48)", opacity: 0, offset: 1 },
-      ],
-      { duration: 560, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
-    );
-  }
-
-  sendResetTimer.current = window.setTimeout(() => {
-    setSent(false);
-    if (plane && !reduceMotion) {
-      sendPlaneAnimationRef.current?.cancel();
-      sendPlaneAnimationRef.current = plane.animate(
-        [
-          { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
-          { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
-        ],
-        { duration: 480, easing: "cubic-bezier(.2,.8,.3,1.15)", fill: "forwards" }
-      );
-    }
-    sendResetTimer.current = null;
-  }, 1600);
-};
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -437,6 +273,170 @@ export default function App() {
   const { selectedIndex: activeProject, scrollSnaps, onDotButtonClick } = useCarouselIndicator(emblaApi);
   const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } = useCarouselButtons(emblaApi);
 
+
+  const originalTextNodes = useRef(new WeakMap<Text, string>());
+  const originalAttributes = useRef(new WeakMap<HTMLElement, Map<string, string>>());
+  
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".site-shell");
+    if (!root) return;
+  
+    const direction = isEnglish ? "ltr" : "rtl";
+    root.setAttribute("dir", direction);
+    document.documentElement.lang = isEnglish ? "en" : "ar";
+    document.documentElement.dir = direction;
+  
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node: Node | null;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (parent?.closest(".footer, .header, .contact-form, .coverflow, .hero__metric-value")) continue;
+  
+      const textNode = node as Text;
+      let source = originalTextNodes.current.get(textNode);
+      if (source === undefined) {
+        source = textNode.nodeValue ?? "";
+        originalTextNodes.current.set(textNode, source);
+      }
+  
+      const trimmed = source.trim();
+      if (!trimmed) continue;
+      const translated = isEnglish ? languageMap[trimmed] ?? trimmed : trimmed;
+      const start = source.indexOf(trimmed);
+      textNode.nodeValue = source.slice(0, start) + translated + source.slice(start + trimmed.length);
+    }
+  
+    root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
+      if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
+  
+      let attributes = originalAttributes.current.get(element);
+      if (!attributes) {
+        attributes = new Map<string, string>();
+        originalAttributes.current.set(element, attributes);
+      }
+  
+      ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
+        const current = element.getAttribute(attribute);
+        if (current === null) return;
+        if (!attributes!.has(attribute)) attributes!.set(attribute, current);
+        const source = attributes!.get(attribute)!;
+        element.setAttribute(attribute, isEnglish ? languageMap[source] ?? source : source);
+      });
+    });
+  }, [isEnglish]);
+  
+  const lastScrollY = useRef(0);
+  
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+  
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const difference = currentY - lastScrollY.current;
+  
+      if (menuOpen || currentY < 40) {
+        setHeaderHidden(false);
+      } else if (difference > 5) {
+        setHeaderHidden(true);
+      } else if (difference < -5) {
+        setHeaderHidden(false);
+      }
+  
+      lastScrollY.current = currentY;
+    };
+  
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
+  
+  const closeMenu = () => setMenuOpen(false);
+  const sendPlaneRef = useRef<SVGSVGElement | null>(null);
+  const sendResetTimer = useRef<number | null>(null);
+  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const projectFieldRef = useRef<HTMLDivElement | null>(null);
+  const sendPlaneAnimationRef = useRef<Animation | null>(null);
+  
+  useEffect(() => {
+    return () => {
+      if (sendResetTimer.current !== null) {
+        window.clearTimeout(sendResetTimer.current);
+        sendResetTimer.current = null;
+      }
+      sendPlaneAnimationRef.current?.cancel();
+      sendPlaneAnimationRef.current = null;
+    };
+  }, []);
+  
+  useEffect(() => {
+    if (!projectMenuOpen) return;
+  
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!projectFieldRef.current?.contains(event.target as Node)) {
+        setProjectMenuOpen(false);
+      }
+    };
+  
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [projectMenuOpen]);
+  
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedProject) {
+      setProjectError(true);
+      projectTriggerRef.current?.focus();
+      return;
+    }
+    setProjectError(false);
+    const formData = new FormData(event.currentTarget);
+    formData.set("project", isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject);
+    const requestMessage = [
+      isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
+      "",
+      `${isEnglish ? "Name" : "الاسم"}: ${formData.get("name") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Email" : "البريد الإلكتروني"}: ${formData.get("email") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Phone" : "رقم الهاتف"}: ${formData.get("phone") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Project Type" : "نوع المشروع"}: ${formData.get("project") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      "",
+      isEnglish ? "Project Details:" : "تفاصيل الفكرة:",
+      String(formData.get("message") || (isEnglish ? "No details provided" : "لا توجد تفاصيل")),
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  
+    if (sendResetTimer.current !== null) window.clearTimeout(sendResetTimer.current);
+  
+    setSent(true);
+    const plane = sendPlaneRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  
+    if (plane && !reduceMotion) {
+      sendPlaneAnimationRef.current?.cancel();
+      sendPlaneAnimationRef.current = plane.animate(
+        [
+          { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+          { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
+          { transform: "translate(-88px, -42px) rotate(-17deg) scale(.48)", opacity: 0, offset: 1 },
+        ],
+        { duration: 560, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
+      );
+    }
+  
+    sendResetTimer.current = window.setTimeout(() => {
+      setSent(false);
+      if (plane && !reduceMotion) {
+        sendPlaneAnimationRef.current?.cancel();
+        sendPlaneAnimationRef.current = plane.animate(
+          [
+            { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
+            { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
+          ],
+          { duration: 480, easing: "cubic-bezier(.2,.8,.3,1.15)", fill: "forwards" }
+        );
+      }
+      sendResetTimer.current = null;
+    }, 1600);
+  };
 
   return (
     <div className="site-shell" dir={isEnglish ? "ltr" : "rtl"}>
@@ -693,7 +693,7 @@ export default function App() {
                 }
               }}>
                 <span className="project-field__label">{isEnglish ? "Project Type" : "نوع المشروع"}</span>
-                <button ref={projectTriggerRef} className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} aria-controls="project-type-options" aria-required="true aria-invalid={projectError} aria-describedby={projectError ? "project-type-error" : undefined} onClick={() => setProjectMenuOpen((open) => !open)}>
+                <button ref={projectTriggerRef} className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} aria-controls={projectMenuOpen ? "project-type-options" : undefined} aria-required="true" aria-invalid={projectError} aria-describedby={projectError ? "project-type-error" : undefined} onClick={() => setProjectMenuOpen((open) => !open)}>
                   <span>{selectedProject ? (isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
                 </button>
                 {projectMenuOpen && <div id="project-type-options" className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
