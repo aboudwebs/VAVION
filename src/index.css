@@ -673,7 +673,11 @@ em { color: var(--orange); font-style: normal; }
   .contact-form .send-button *,
   .contact-form .send-plane {
     transition-duration: 0s !important;
-    animation: none !important;
+  }
+
+  .contact-form .send-button {
+    animation: shiny-rotate 3s linear infinite !important;
+    animation-play-state: running !important;
   }
 }
 
@@ -927,9 +931,19 @@ em { color: var(--orange); font-style: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Keep the branded CTA border motion active; only remove hover transitions. */
   .button {
-    animation: none !important;
     transition: none !important;
+  }
+
+  .hero__actions > .button:first-child {
+    animation: hero-cta-counterclockwise 3s linear infinite !important;
+    animation-play-state: running !important;
+  }
+
+  .hero__actions > .button:last-child {
+    animation: hero-cta-clockwise 2.85s linear infinite !important;
+    animation-play-state: running !important;
   }
 }
 
