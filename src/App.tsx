@@ -286,7 +286,7 @@ export default function App() {
     let node: Node | null;
     while ((node = walker.nextNode())) {
       // Footer text is rendered directly from isEnglish; never mutate it through the legacy text translator.
-      if (node.parentElement?.closest(".footer")) continue;
+      if (node.parentElement?.closest(".footer, .header")) continue;
       const original = node.nodeValue ?? "";
       const trimmed = original.trim();
       if (!trimmed) continue;
@@ -294,7 +294,7 @@ export default function App() {
       if (translated) node.nodeValue = original.replace(trimmed, translated);
     }
     root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
-      if (element.closest(".footer")) return;
+      if (element.closest(".footer, .header")) return;
       ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
         const value = element.getAttribute(attribute);
         if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
@@ -384,16 +384,16 @@ export default function App() {
       <header className={`header ${headerHidden && !menuOpen ? "header--hidden" : ""}`}>
         <div className="container header__inner">
           <Brand compact />
-          <nav id="mobile-navigation" className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="التنقل الرئيسي">
-            <a href="#about" onClick={closeMenu}>من نحن</a>
-            <a href="#services" onClick={closeMenu}>خدماتنا</a>
-            <a href="#work" onClick={closeMenu}>أعمالنا</a>
-            <a href="#process" onClick={closeMenu}>منهجيتنا</a>
-            <a href="#contact" onClick={closeMenu}>تواصل معنا</a>
+          <nav id="mobile-navigation" className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label={isEnglish ? "Main navigation" : "التنقل الرئيسي"}>
+            <a href="#about" onClick={closeMenu}>{isEnglish ? "About Us" : "من نحن"}</a>
+            <a href="#services" onClick={closeMenu}>{isEnglish ? "Services" : "خدماتنا"}</a>
+            <a href="#work" onClick={closeMenu}>{isEnglish ? "Our Work" : "أعمالنا"}</a>
+            <a href="#process" onClick={closeMenu}>{isEnglish ? "Our Process" : "منهجيتنا"}</a>
+            <a href="#contact" onClick={closeMenu}>{isEnglish ? "Contact" : "تواصل معنا"}</a>
           </nav>
           <div className="header__actions">
             <button className="language" type="button" onClick={() => setIsEnglish((current) => !current)} aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "AR" : "EN"}</button>
-            <a className="button button--small" href="#contact">ابدأ مشروعك <Icon name="arrow" size={17} /></a>
+            <a className="button button--small" href="#contact">{isEnglish ? "Start a Project" : "ابدأ مشروعك"} <Icon name="arrow" size={17} /></a>
             <button
               className="menu-button"
               type="button"
