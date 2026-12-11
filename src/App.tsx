@@ -155,7 +155,7 @@ export default function App() {
   "رضا العملاء": "Client satisfaction",
   "نصنع التقنية التي تدفع": "We create technology that moves",
   "الأعمال للأمام.": "business forward.",
-  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
+  "VAVION DEVELOPMENT هو الذراع التقني لشركة VAVION GROUP، حيث ندمج التفكير الاستراتيجي مع الحِرفية الرقمية لبناء منتجات لا تكتفي بالعمل، بل تترك أثراً.": "VAVION DEVELOPMENT is the technology arm of VAVION GROUP. We combine strategic thinking and digital craftsmanship to build products that do more than work — they make an impact.",
   "نبدأ دائماً من الهدف، ونختار التقنية التي تخدمه. نؤمن أن أفضل الحلول هي التي تبدو بسيطة للمستخدم، مهما كان ما خلفها متقدماً.": "We start with the goal and choose the technology that serves it. The best solutions feel simple to users, no matter how advanced they are behind the scenes.",
   "اكتشف خبراتنا": "Discover Our Expertise",
   "ما نقدّمه": "What We Do",
@@ -380,7 +380,7 @@ export default function App() {
   };
 
   return (
-    <div className="site-shell" dir="rtl">
+    <div className="site-shell" dir={isEnglish ? "ltr" : "rtl"}>
       <header className={`header ${headerHidden && !menuOpen ? "header--hidden" : ""}`}>
         <div className="container header__inner">
           <Brand compact />
