@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import VavionLogo from "./components/VavionLogo";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCarouselButtons, PrevButton, NextButton } from "./components/ui/carousel-button";
@@ -18,7 +19,7 @@ type IconName =
   | "whatsapp";
 
 function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
+  const paths: Record<IconName, ReactNode> = {
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
     code: <><path d="m8 9-4 3 4 3" /><path d="m16 9 4 3-4 3" /><path d="m14 5-4 14" /></>,
     mobile: <><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M10.5 5h3" /><path d="M11.5 18.5h1" /></>,
@@ -134,6 +135,7 @@ export default function App() {
   const [isEnglish, setIsEnglish] = useState(false);
   const [selectedProject, setSelectedProject] = useState("");
   const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+  const [projectError, setProjectError] = useState(false);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
     loop: true,
@@ -262,49 +264,60 @@ export default function App() {
     "استكشف الموقع": "Explore website",
     "تصميم متجاوب": "Responsive design",
     "تجربة استخدام عصرية": "Modern user experience",
-  "Contact": "التواصل",
-  "Branches": "الفروع",
   "المملكة العربية السعودية، جدة": "Jeddah, Saudi Arabia",
   "المملكة العربية السعودية، المدينة المنورة": "Al Madinah, Saudi Arabia",
   "هولندا، أمستردام": "Amsterdam, Netherlands",
   "سوريا، دمشق": "Damascus, Syria",
-  "Pages": "الصفحات",
-  "Socials": "التواصل",
-  "Legal": "قانوني",
-  "Account": "الحساب",
-  "Email": "البريد الإلكتروني",
-  "WhatsApp": "واتساب",
-  "Privacy inquiries": "استفسارات الخصوصية",
-  "Terms inquiries": "استفسارات الشروط",
-  "© 2026 VAVION. All rights reserved.": "© 2026 VAVION. جميع الحقوق محفوظة.",
   "فتح القائمة": "Open menu",
   "إغلاق القائمة": "Close menu"
 };
+  const originalTextNodes = useRef(new WeakMap<Text, string>());
+  const originalAttributes = useRef(new WeakMap<HTMLElement, Map<string, string>>());
+
   useEffect(() => {
-    const root = document.querySelector(".site-shell");
+    const root = document.querySelector<HTMLElement>(".site-shell");
     if (!root) return;
+
     const direction = isEnglish ? "ltr" : "rtl";
     root.setAttribute("dir", direction);
     document.documentElement.lang = isEnglish ? "en" : "ar";
     document.documentElement.dir = direction;
-    const reverseMap = Object.fromEntries(Object.entries(languageMap).map(([ar, en]) => [en, ar])) as Record<string, string>;
-    const dictionary = isEnglish ? languageMap : reverseMap;
+
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node: Node | null;
     while ((node = walker.nextNode())) {
-      // Footer text is rendered directly from isEnglish; never mutate it through the legacy text translator.
-      if (node.parentElement?.closest(".footer, .header, .contact-form, .coverflow")) continue;
-      const original = node.nodeValue ?? "";
-      const trimmed = original.trim();
+      const parent = node.parentElement;
+      if (parent?.closest(".footer, .header, .contact-form, .coverflow, .hero__metric-value")) continue;
+
+      const textNode = node as Text;
+      let source = originalTextNodes.current.get(textNode);
+      if (source === undefined) {
+        source = textNode.nodeValue ?? "";
+        originalTextNodes.current.set(textNode, source);
+      }
+
+      const trimmed = source.trim();
       if (!trimmed) continue;
-      const translated = dictionary[trimmed];
-      if (translated) node.nodeValue = original.replace(trimmed, translated);
+      const translated = isEnglish ? languageMap[trimmed] ?? trimmed : trimmed;
+      const start = source.indexOf(trimmed);
+      textNode.nodeValue = source.slice(0, start) + translated + source.slice(start + trimmed.length);
     }
+
     root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
       if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
+
+      let attributes = originalAttributes.current.get(element);
+      if (!attributes) {
+        attributes = new Map<string, string>();
+        originalAttributes.current.set(element, attributes);
+      }
+
       ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
-        const value = element.getAttribute(attribute);
-        if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
+        const current = element.getAttribute(attribute);
+        if (current === null) return;
+        if (!attributes!.has(attribute)) attributes!.set(attribute, current);
+        const source = attributes!.get(attribute)!;
+        element.setAttribute(attribute, isEnglish ? languageMap[source] ?? source : source);
       });
     });
   }, [isEnglish]);
@@ -336,10 +349,27 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false);
   const sendPlaneRef = useRef<SVGSVGElement | null>(null);
   const sendResetTimer = useRef<number | null>(null);
+  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (sendResetTimer.current !== null) {
+        window.clearTimeout(sendResetTimer.current);
+        sendResetTimer.current = null;
+      }
+    };
+  }, []);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!selectedProject) {
+      setProjectError(true);
+      projectTriggerRef.current?.focus();
+      return;
+    }
+    setProjectError(false);
     const formData = new FormData(event.currentTarget);
+    formData.set("project", isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject);
     const requestMessage = [
       isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
       "",
@@ -625,17 +655,17 @@ export default function App() {
               </div>
               <div className="project-field">
                 <span className="project-field__label">{isEnglish ? "Project Type" : "نوع المشروع"}</span>
-                <input type="hidden" name="project" value={isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject} required />
-                <button className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} onClick={() => setProjectMenuOpen((open) => !open)}>
+                <button ref={projectTriggerRef} className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} aria-required="true" aria-invalid={projectError} aria-describedby={projectError ? "project-type-error" : undefined} onClick={() => setProjectMenuOpen((open) => !open)}>
                   <span>{selectedProject ? (isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
                 </button>
                 {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
                   {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
-                    <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectMenuOpen(false); }}>
+                    <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectError(false); setProjectMenuOpen(false); }}>
                       <span>{isEnglish ? (projectTypeEnglish[project] || project) : project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
                     </button>
                   ))}
                 </div>}
+                {projectError && <p id="project-type-error" className="project-field__error" role="alert">{isEnglish ? "Please select a project type." : "يرجى اختيار نوع المشروع."}</p>}
               </div>
               <label>{isEnglish ? "Tell us about your idea" : "حدثنا عن فكرتك"}<textarea name="message" rows={3} placeholder={isEnglish ? "What would you like to build?" : "ما الذي ترغب في بنائه؟"} required /></label>
               <button className={`button send-button ${sent ? "send-button--sent" : ""}`} type="submit" aria-live="polite">
