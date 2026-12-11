@@ -1349,3 +1349,97 @@ em { color: var(--orange); font-style: normal; }
   /* Slightly faster to compensate for the different button perimeter. */
   animation: hero-cta-clockwise 2.85s linear 0s infinite;
 }
+
+/* English desktop layout: mirror the Arabic composition without collisions. */
+@media (min-width: 981px) {
+  .site-shell[dir="ltr"] .header__inner {
+    direction: ltr;
+    padding-left: 260px;
+    padding-right: 0;
+  }
+
+  .site-shell[dir="ltr"] .brand--compact {
+    left: 0;
+    right: auto;
+  }
+
+  .site-shell[dir="ltr"] .brand--compact img {
+    left: 0;
+    right: auto;
+    object-position: left center;
+  }
+
+  .site-shell[dir="ltr"] .nav {
+    direction: ltr;
+    flex: 0 1 auto;
+    gap: clamp(14px, 1.55vw, 24px);
+    white-space: nowrap;
+  }
+
+  .site-shell[dir="ltr"] .header__actions {
+    direction: ltr;
+    flex: 0 0 auto;
+    margin-right: 0;
+    margin-left: auto;
+    gap: clamp(12px, 1.4vw, 18px);
+    white-space: nowrap;
+  }
+
+  .site-shell[dir="ltr"] #home.hero > img.hero__visual {
+    left: auto !important;
+    right: -3% !important;
+    object-position: 18% center !important;
+    -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
+  }
+
+  .site-shell[dir="ltr"] #home.hero::after {
+    background: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.98) 32%, rgba(11,11,11,.72) 48%, rgba(11,11,11,.12) 76%, transparent 100%) !important;
+  }
+
+  .site-shell[dir="ltr"] #home.hero .hero__content {
+    direction: ltr;
+    text-align: left;
+  }
+
+  .site-shell[dir="ltr"] #home.hero .hero__content > p {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .site-shell[dir="ltr"] #home.hero .scroll-hint {
+    left: auto;
+    right: 4%;
+  }
+
+  .site-shell[dir="ltr"] .contact__grid {
+    direction: ltr;
+  }
+}
+
+/* Keep the animated borders running after switching the interface to English. */
+.site-shell[dir="ltr"] .header .button,
+.site-shell[dir="ltr"] .contact-form .send-button {
+  animation-name: shiny-rotate;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
+.site-shell[dir="ltr"] .hero__actions > .button:first-child {
+  animation-name: hero-cta-counterclockwise;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
+.site-shell[dir="ltr"] .hero__actions > .button:last-child {
+  animation-name: hero-cta-clockwise;
+  animation-duration: 2.85s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
