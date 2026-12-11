@@ -2691,11 +2691,11 @@ em {
 /* Arabic desktop hero: keep the sculpture opposite the right-aligned copy. */
 @media (min-width: 981px) {
   .site-shell[dir="rtl"] #home.hero > img.hero__visual {
-    left: 0 !important;
+    left: -3% !important;
     right: auto !important;
-    width: 58% !important;
-    max-width: 58% !important;
-    object-position: 82% center !important;
+    width: 76% !important;
+    max-width: none !important;
+    object-position: left center !important;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0,0,0,.82) 70%, transparent 100%);
   }
