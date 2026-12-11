@@ -1417,6 +1417,31 @@ em { color: var(--orange); font-style: normal; }
   }
 }
 
+/* Keep button shine animations continuously active in both language directions. */
+.button,
+.site-shell[dir="ltr"] .button {
+  animation-play-state: running;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: --gradient-angle;
+}
+
+.hero__actions > .button:first-child,
+.site-shell[dir="ltr"] .hero__actions > .button:first-child {
+  animation-name: hero-cta-counterclockwise;
+  animation-duration: 3s;
+  animation-delay: 0s;
+  animation-play-state: running;
+}
+
+.hero__actions > .button:last-child,
+.site-shell[dir="ltr"] .hero__actions > .button:last-child {
+  animation-name: hero-cta-clockwise;
+  animation-duration: 2.85s;
+  animation-delay: 0s;
+  animation-play-state: running;
+}
+
 /* Keep the animated borders running after switching the interface to English. */
 .site-shell[dir="ltr"] .header .button,
 .site-shell[dir="ltr"] .contact-form .send-button {
