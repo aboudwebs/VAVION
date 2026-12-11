@@ -605,7 +605,27 @@ em { color: var(--orange); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .orbit, .orbit i { animation: none !important; }
+
+  /* Keep the VAVION orbit artwork moving on desktop and mobile. */
+  .about__art .orbit {
+    animation: orbit-turn-one 24s linear infinite, orbit-tilt-one 9s ease-in-out infinite alternate !important;
+    animation-play-state: running !important;
+  }
+
+  .about__art .orbit--two {
+    animation: orbit-turn-two 32s linear infinite, orbit-tilt-two 11s ease-in-out infinite alternate !important;
+    animation-play-state: running !important;
+  }
+
+  .about__art .orbit i {
+    animation: orbit-travel 9s linear infinite !important;
+    animation-play-state: running !important;
+  }
+
+  .about__art .orbit--two i {
+    animation-duration: 12s !important;
+    animation-direction: reverse !important;
+  }
 }
 
 
