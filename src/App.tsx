@@ -333,15 +333,15 @@ export default function App() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const requestMessage = [
-      "طلب مشروع جديد — VAVION",
+      isEnglish ? "New Project Request — VAVION" : "طلب مشروع جديد — VAVION",
       "",
-      `الاسم: ${formData.get("name") || "غير محدد"}`,
-      `البريد الإلكتروني: ${formData.get("email") || "غير محدد"}`,
-      `رقم الهاتف: ${formData.get("phone") || "غير محدد"}`,
-      `نوع المشروع: ${formData.get("project") || "غير محدد"}`,
+      `${isEnglish ? "Name" : "الاسم"}: ${formData.get("name") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Email" : "البريد الإلكتروني"}: ${formData.get("email") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Phone" : "رقم الهاتف"}: ${formData.get("phone") || (isEnglish ? "Not provided" : "غير محدد")}`,
+      `${isEnglish ? "Project Type" : "نوع المشروع"}: ${formData.get("project") || (isEnglish ? "Not provided" : "غير محدد")}`,
       "",
-      "تفاصيل الفكرة:",
-      String(formData.get("message") || "لا توجد تفاصيل"),
+      isEnglish ? "Project Details:" : "تفاصيل الفكرة:",
+      String(formData.get("message") || (isEnglish ? "No details provided" : "لا توجد تفاصيل")),
     ].join("\n");
     const whatsappUrl = `https://wa.me/966538806338?text=${encodeURIComponent(requestMessage)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -502,7 +502,7 @@ export default function App() {
                             <i><Icon name="arrow" size={18} /></i>
                           </div>
                           <div className="coverflow__card-title">
-                            <span>{project.category}</span>
+                            <span>{isEnglish ? (portfolioEnglish[project.category] || project.category) : project.category}</span>
                             <strong>{project.name}</strong>
                           </div>
                         </>
@@ -610,26 +610,26 @@ export default function App() {
               <a className="whatsapp" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> تواصل مباشرة عبر WhatsApp <Icon name="arrow" size={18} /></a>
             </div>
             <form className="contact-form" onSubmit={submit}>
-              <label>الاسم الكامل<input name="name" placeholder="اكتب اسمك" required /></label>
+              <label>{isEnglish ? "Full Name" : "الاسم الكامل"}<input name="name" placeholder={isEnglish ? "Enter your name" : "اكتب اسمك"} required /></label>
               <div className="form-row">
-                <label>البريد الإلكتروني<input name="email" type="email" placeholder="name@company.com" required /></label>
-                <label>رقم الهاتف<input name="phone" type="tel" placeholder="+966 5X XXX XXXX" /></label>
+                <label>{isEnglish ? "Email" : "البريد الإلكتروني"}<input name="email" type="email" placeholder={isEnglish ? "Email address" : "name@company.com"} required /></label>
+                <label>{isEnglish ? "Phone Number" : "رقم الهاتف"}<input name="phone" type="tel" placeholder="+966 5X XXX XXXX" /></label>
               </div>
               <div className="project-field">
-                <span className="project-field__label">نوع المشروع</span>
+                <span className="project-field__label">{isEnglish ? "Project Type" : "نوع المشروع"}</span>
                 <input type="hidden" name="project" value={selectedProject} required />
                 <button className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} onClick={() => setProjectMenuOpen((open) => !open)}>
-                  <span>{selectedProject || "اختر نوع المشروع"}</span><i className="project-select-chevron" aria-hidden="true" />
+                  <span>{selectedProject ? (isEnglish ? ({ "موقع إلكتروني": "Website", "تطبيق هاتف": "Mobile App", "متجر إلكتروني": "Online Store", "نظام مخصص": "Custom System", "خدمة أخرى": "Other Service" }[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
                 </button>
-                {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label="نوع المشروع">
+                {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
                   {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
                     <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectMenuOpen(false); }}>
-                      <span>{project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
+                      <span>{isEnglish ? ({ "موقع إلكتروني": "Website", "تطبيق هاتف": "Mobile App", "متجر إلكتروني": "Online Store", "نظام مخصص": "Custom System", "خدمة أخرى": "Other Service" }[project] || project) : project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
                     </button>
                   ))}
                 </div>}
               </div>
-              <label>حدثنا عن فكرتك<textarea name="message" rows={3} placeholder="ما الذي ترغب في بنائه؟" required /></label>
+              <label>{isEnglish ? "Tell us about your idea" : "حدثنا عن فكرتك"}<textarea name="message" rows={3} placeholder={isEnglish ? "What would you like to build?" : "ما الذي ترغب في بنائه؟"} required /></label>
               <button className={`button send-button ${sent ? "send-button--sent" : ""}`} type="submit" aria-live="polite">
                 <span className="send-button__label">{sent ? (isEnglish ? "Your request has been received" : "تم استلام رسالتك") : (isEnglish ? "Send Request" : "إرسال الطلب")}</span>
                 <span className="send-plane" aria-hidden="true">
