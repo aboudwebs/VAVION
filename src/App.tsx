@@ -119,6 +119,14 @@ const portfolioEnglish: Record<string, string> = {
   "تجربة تسوق للأثاث والمنزل": "A home and furniture shopping experience",
 };
 
+const projectTypeEnglish: Record<string, string> = {
+  "موقع إلكتروني": "Website",
+  "تطبيق هاتف": "Mobile App",
+  "متجر إلكتروني": "Online Store",
+  "نظام مخصص": "Custom System",
+  "خدمة أخرى": "Other Service",
+};
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -285,7 +293,7 @@ export default function App() {
     let node: Node | null;
     while ((node = walker.nextNode())) {
       // Footer text is rendered directly from isEnglish; never mutate it through the legacy text translator.
-      if (node.parentElement?.closest(".footer, .header")) continue;
+      if (node.parentElement?.closest(".footer, .header, .contact-form, .coverflow")) continue;
       const original = node.nodeValue ?? "";
       const trimmed = original.trim();
       if (!trimmed) continue;
@@ -293,7 +301,7 @@ export default function App() {
       if (translated) node.nodeValue = original.replace(trimmed, translated);
     }
     root.querySelectorAll<HTMLElement>("input, textarea, select, button, a, nav, img").forEach((element) => {
-      if (element.closest(".footer, .header")) return;
+      if (element.closest(".footer, .header, .contact-form, .coverflow")) return;
       ["placeholder", "aria-label", "title", "alt"].forEach((attribute) => {
         const value = element.getAttribute(attribute);
         if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
@@ -617,14 +625,14 @@ export default function App() {
               </div>
               <div className="project-field">
                 <span className="project-field__label">{isEnglish ? "Project Type" : "نوع المشروع"}</span>
-                <input type="hidden" name="project" value={selectedProject} required />
+                <input type="hidden" name="project" value={isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject} required />
                 <button className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} onClick={() => setProjectMenuOpen((open) => !open)}>
-                  <span>{selectedProject ? (isEnglish ? ({ "موقع إلكتروني": "Website", "تطبيق هاتف": "Mobile App", "متجر إلكتروني": "Online Store", "نظام مخصص": "Custom System", "خدمة أخرى": "Other Service" }[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
+                  <span>{selectedProject ? (isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
                 </button>
                 {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
                   {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
                     <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectMenuOpen(false); }}>
-                      <span>{isEnglish ? ({ "موقع إلكتروني": "Website", "تطبيق هاتف": "Mobile App", "متجر إلكتروني": "Online Store", "نظام مخصص": "Custom System", "خدمة أخرى": "Other Service" }[project] || project) : project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
+                      <span>{isEnglish ? (projectTypeEnglish[project] || project) : project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
                     </button>
                   ))}
                 </div>}
