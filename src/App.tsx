@@ -350,6 +350,8 @@ export default function App() {
   const sendPlaneRef = useRef<SVGSVGElement | null>(null);
   const sendResetTimer = useRef<number | null>(null);
   const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const projectFieldRef = useRef<HTMLDivElement | null>(null);
+  const sendPlaneAnimationRef = useRef<Animation | null>(null);
 
   useEffect(() => {
     return () => {
@@ -357,8 +359,23 @@ export default function App() {
         window.clearTimeout(sendResetTimer.current);
         sendResetTimer.current = null;
       }
+      sendPlaneAnimationRef.current?.cancel();
+      sendPlaneAnimationRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (!projectMenuOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!projectFieldRef.current?.contains(event.target as Node)) {
+        setProjectMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [projectMenuOpen]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -391,7 +408,8 @@ export default function App() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (plane && !reduceMotion) {
-      plane.animate(
+      sendPlaneAnimationRef.current?.cancel();
+      sendPlaneAnimationRef.current = plane.animate(
         [
           { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
           { transform: "translate(-7px, 3px) rotate(9deg) scale(.92)", opacity: 1, offset: .2 },
@@ -404,7 +422,8 @@ export default function App() {
     sendResetTimer.current = window.setTimeout(() => {
       setSent(false);
       if (plane && !reduceMotion) {
-        plane.animate(
+        sendPlaneAnimationRef.current?.cancel();
+        sendPlaneAnimationRef.current = plane.animate(
           [
             { transform: "translate(-62px, 18px) rotate(10deg) scale(.62)", opacity: 0 },
             { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1 },
@@ -653,14 +672,30 @@ export default function App() {
                 <label>{isEnglish ? "Email" : "البريد الإلكتروني"}<input name="email" type="email" placeholder={isEnglish ? "Email address" : "name@company.com"} required /></label>
                 <label>{isEnglish ? "Phone Number" : "رقم الهاتف"}<input name="phone" type="tel" placeholder="+966 5X XXX XXXX" /></label>
               </div>
-              <div className="project-field">
+              <div className="project-field" ref={projectFieldRef} onKeyDown={(event) => {
+                if (event.key === "Escape" && projectMenuOpen) {
+                  event.preventDefault();
+                  setProjectMenuOpen(false);
+                  projectTriggerRef.current?.focus();
+                  return;
+                }
+                if ((event.key === "ArrowDown" || event.key === "ArrowUp") && projectMenuOpen) {
+                  const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".project-select-option"));
+                  if (options.length === 0) return;
+                  event.preventDefault();
+                  const currentIndex = options.indexOf(document.activeElement as HTMLButtonElement);
+                  const direction = event.key === "ArrowDown" ? 1 : -1;
+                  const nextIndex = currentIndex < 0 ? 0 : (currentIndex + direction + options.length) % options.length;
+                  options[nextIndex].focus();
+                }
+              }}>
                 <span className="project-field__label">{isEnglish ? "Project Type" : "نوع المشروع"}</span>
-                <button ref={projectTriggerRef} className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} aria-required="true" aria-invalid={projectError} aria-describedby={projectError ? "project-type-error" : undefined} onClick={() => setProjectMenuOpen((open) => !open)}>
+                <button ref={projectTriggerRef} className={`project-select-trigger ${projectMenuOpen ? "project-select-trigger--open" : ""} ${selectedProject ? "has-value" : ""}`} type="button" aria-haspopup="listbox" aria-expanded={projectMenuOpen} aria-controls="project-type-options" aria-required="true aria-invalid={projectError} aria-describedby={projectError ? "project-type-error" : undefined} onClick={() => setProjectMenuOpen((open) => !open)}>
                   <span>{selectedProject ? (isEnglish ? (projectTypeEnglish[selectedProject] || selectedProject) : selectedProject) : (isEnglish ? "Select a project type" : "اختر نوع المشروع")}</span><i className="project-select-chevron" aria-hidden="true" />
                 </button>
-                {projectMenuOpen && <div className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
+                {projectMenuOpen && <div id="project-type-options" className="project-select-menu" role="listbox" aria-label={isEnglish ? "Project Type" : "نوع المشروع"}>
                   {["موقع إلكتروني", "تطبيق هاتف", "متجر إلكتروني", "نظام مخصص", "خدمة أخرى"].map((project) => (
-                    <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectError(false); setProjectMenuOpen(false); }}>
+                    <button className={`project-select-option ${selectedProject === project ? "project-select-option--selected" : ""}`} type="button" role="option" aria-selected={selectedProject === project} key={project} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSelectedProject(project); setProjectError(false); setProjectMenuOpen(false); projectTriggerRef.current?.focus(); }}>
                       <span>{isEnglish ? (projectTypeEnglish[project] || project) : project}</span><i aria-hidden="true">{selectedProject === project ? <Icon name="check" size={15} /> : <Icon name="arrow" size={15} />}</i>
                     </button>
                   ))}
