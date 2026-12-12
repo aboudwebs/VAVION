@@ -452,7 +452,7 @@ export default function App() {
           </nav>
           <div className="header__actions">
             <button className="language" type="button" onClick={() => setIsEnglish((current) => !current)} aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "AR" : "EN"}</button>
-            <a className="button button--small" href="#contact">{isEnglish ? "Start a Project" : "ابدأ مشروعك"} <Icon name="arrow" size={17} /></a>
+            <a className="button button--small" href="#contact" onClick={(event) => { event.preventDefault(); closeMenu(); setHeaderHidden(false); document.getElementById("contact")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }}>{isEnglish ? "Start a Project" : "ابدأ مشروعك"} <Icon name="arrow" size={17} /></a>
             <button
               className="menu-button"
               type="button"
