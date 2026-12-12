@@ -2704,3 +2704,52 @@ em {
     background: linear-gradient(270deg, #0b0b0b 0%, rgba(11,11,11,.98) 32%, rgba(11,11,11,.72) 48%, rgba(11,11,11,.12) 76%, transparent 100%) !important;
   }
 }
+
+/* Reliable LTR navbar branding: keep the compact logo visible after direction changes. */
+.site-shell[dir="ltr"] .brand--compact {
+  left: 0 !important;
+  right: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 5;
+  pointer-events: auto;
+}
+.site-shell[dir="ltr"] .brand--compact img {
+  top: 50% !important;
+  left: 0 !important;
+  right: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  object-position: left center !important;
+  transform: translateY(-50%) !important;
+  opacity: .82 !important;
+}
+
+/* Keep the navbar project CTA above decorative layers and make it an explicit hit target. */
+.header .header__actions {
+  position: relative;
+  z-index: 6;
+}
+.header .header__actions > .button {
+  position: relative;
+  z-index: 7;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Restore the requested branded CTA motion even when the OS reduced-motion
+   preference is enabled; other non-essential page animations remain reduced. */
+.site-shell .hero__actions > .button:first-child {
+  animation: hero-cta-counterclockwise 3s linear 0s infinite !important;
+  animation-play-state: running !important;
+}
+.site-shell .hero__actions > .button:last-child {
+  animation: hero-cta-clockwise 2.85s linear 0s infinite !important;
+  animation-play-state: running !important;
+}
+.site-shell .header .button,
+.site-shell .contact-form .send-button {
+  animation: shiny-rotate 3s linear 0s infinite !important;
+  animation-play-state: running !important;
+}
