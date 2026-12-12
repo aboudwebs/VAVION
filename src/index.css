@@ -2813,3 +2813,25 @@ em {
     order: 1 !important;
   }
 }
+
+/* Keep the About-section orbital rings animated on desktop.
+   The global reduced-motion rule above disables all animations; these
+   two decorative brand orbits are explicitly retained on desktop. */
+@media (min-width: 981px) {
+  .about__art > .orbit.orbit--one {
+    animation: orbit-turn-one 24s linear infinite, orbit-tilt-one 9s ease-in-out infinite alternate !important;
+    animation-play-state: running !important;
+  }
+  .about__art > .orbit.orbit--two {
+    animation: orbit-turn-two 32s linear infinite, orbit-tilt-two 11s ease-in-out infinite alternate !important;
+    animation-play-state: running !important;
+  }
+  .about__art > .orbit i {
+    animation: orbit-travel 9s linear infinite !important;
+    animation-play-state: running !important;
+  }
+  .about__art > .orbit.orbit--two i {
+    animation-duration: 12s !important;
+    animation-direction: reverse !important;
+  }
+}
