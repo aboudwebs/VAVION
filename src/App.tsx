@@ -484,8 +484,8 @@ export default function App() {
             <h1>نحوّل الأفكار إلى تجارب رقمية <em>تصنع الفرق.</em></h1>
             <p>نبني منتجات رقمية جريئة تجمع بين الاستراتيجية، التصميم، والتقنية لتمنح علامتك مساحة أكبر للنمو.</p>
             <div className="hero__actions">
-              <a className="button" href="#work">اكتشف أعمالنا <Icon name="arrow" /></a>
-              <a className="button" href="#contact">ابدأ مشروعك <Icon name="arrow" /></a>
+              <a className="button button--secondary" href="#work">اكتشف أعمالنا <Icon name="arrow" /></a>
+              <a className="button button--primary" href="#contact">ابدأ مشروعك <Icon name="arrow" /></a>
             </div>
             <div className="hero__metrics">
               <div><MetricCounter value={68} prefix="+" /><span>مشروعاً رقمياً</span></div>
@@ -740,7 +740,7 @@ export default function App() {
               <div className="footer__group">
                 <b>{isEnglish ? "Contact" : "التواصل"}</b>
                 <a className="footer__contact-value" href="mailto:vavion.2030@gmail.com">vavion.2030@gmail.com</a>
-                <a className="footer__contact-value" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer" dir="ltr">+966 53 880 6338</a>
+                <a className="footer__contact-value" href="https://wa.me/966538806338" target="_blank" rel="noopener noreferrer" dir="ltr">+**********</a>
               </div>
               <div className="footer__group footer__branches">
                 <b>{isEnglish ? "Branches" : "الفروع"}</b>
