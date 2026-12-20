@@ -673,7 +673,7 @@ export default function App() {
               <label>{isEnglish ? "Full Name" : "الاسم الكامل"}<input name="name" placeholder={isEnglish ? "Enter your name" : "اكتب اسمك"} required /></label>
               <div className="form-row">
                 <label>{isEnglish ? "Email" : "البريد الإلكتروني"}<input name="email" type="email" placeholder={isEnglish ? "Email address" : "name@company.com"} required /></label>
-                <label>{isEnglish ? "Phone Number" : "رقم الهاتف"}<input name="phone" type="tel" placeholder="+966 5X XXX XXXX" /></label>
+                <label>{isEnglish ? "Phone Number" : "رقم الهاتف"}<input name="phone" type="tel" placeholder="+X XXX XXX XXXX" /></label>
               </div>
               <div className="project-field" ref={projectFieldRef} onKeyDown={(event) => {
                 if (event.key === "Escape" && projectMenuOpen) {
