@@ -2835,3 +2835,107 @@ em {
     animation-direction: reverse !important;
   }
 }
+
+/* Requested final refinements: desktop LTR header, hero wrapping, and compact mobile header. */
+@media (min-width: 981px) {
+  /* English: logo left, navigation centered, project CTA and language at right. */
+  .site-shell[dir="ltr"] .header__inner {
+    direction: ltr !important;
+    padding-left: 220px !important;
+    padding-right: 0 !important;
+    gap: 24px;
+  }
+  .site-shell[dir="ltr"] .brand--compact {
+    left: 0 !important;
+    right: auto !important;
+  }
+  .site-shell[dir="ltr"] .brand--compact img {
+    left: 0 !important;
+    right: auto !important;
+    object-position: left center !important;
+  }
+  .site-shell[dir="ltr"] .nav {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    min-width: 0;
+    gap: clamp(12px, 1.35vw, 22px) !important;
+  }
+  .site-shell[dir="ltr"] .header__actions {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    gap: 14px !important;
+  }
+  .site-shell[dir="ltr"] .header__actions > .button { order: 1; }
+  .site-shell[dir="ltr"] .header__actions > .language { order: 2; }
+
+  /* Keep the Arabic headline phrase together and make the English headline
+     fit in three visual lines on common laptop widths. */
+  .site-shell[dir="rtl"] #home.hero h1 {
+    max-width: 850px;
+    font-size: clamp(62px, 5.2vw, 76px);
+  }
+  .site-shell[dir="ltr"] #home.hero h1 {
+    max-width: 850px;
+    font-size: clamp(58px, 5vw, 72px);
+  }
+  .site-shell #home.hero .hero__content > p {
+    color: #c4c4c4;
+  }
+}
+@media (min-width: 981px) and (max-width: 1439px) {
+  /* A 600px-tall laptop viewport can show the hero actions without scrolling. */
+  #home.hero {
+    min-height: max(600px, 100svh) !important;
+    padding-top: 82px;
+  }
+  #home.hero .hero__content {
+    padding-block: 22px;
+  }
+  .site-shell[dir="ltr"] #home.hero h1 {
+    max-width: 850px;
+    font-size: clamp(56px, 4.7vw, 68px);
+    line-height: 1.12;
+  }
+  .site-shell[dir="rtl"] #home.hero h1 {
+    max-width: 850px;
+    font-size: clamp(60px, 5vw, 72px);
+    line-height: 1.12;
+  }
+  #home.hero .hero__content > p {
+    margin-top: 18px;
+    line-height: 1.75;
+  }
+  #home.hero .hero__actions {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 980px) {
+  .header__inner {
+    padding-block: 0 !important;
+  }
+  .site-shell .brand--compact,
+  .site-shell[dir="ltr"] .brand--compact {
+    width: clamp(126px, 32vw, 170px) !important;
+    height: 64px !important;
+  }
+  .site-shell .brand--compact img,
+  .site-shell[dir="ltr"] .brand--compact img {
+    width: 158% !important;
+    height: 158% !important;
+  }
+  .header__actions {
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .header__actions .language {
+    height: 36px !important;
+    line-height: 36px !important;
+  }
+  .header__actions .menu-button {
+    height: 36px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
